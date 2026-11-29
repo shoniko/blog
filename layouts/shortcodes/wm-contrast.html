@@ -1,85 +1,99 @@
-<div class="wm-widget" id="w-contrast">
+<div class="wm-widget wm-contrast-wrap" id="w-contrast" data-wm-reveal>
 <span class="wm-label">Conceptual illustration</span>
 <h4>How the model comes to exist</h4>
-<div class="wm-contrast">
-  <div class="wm-contrast__pane wm-contrast__pane--left" id="wmCLeft">
+<div class="wm-contrast" id="wmContrastSteps" data-step="0">
+  <div class="wm-contrast__pane wm-contrast__pane--left">
     <div class="wm-contrast__title">Hand-authored (BIM-style)</div>
     <svg class="wm-contrast__svg" viewBox="0 0 320 210" role="img" aria-label="People authoring a building model by hand from a fixed schema">
       <rect x="8" y="8" width="304" height="194" rx="10" fill="#fbfcfe" stroke="#d5dbe3"/>
-      <rect x="28" y="28" width="90" height="58" rx="6" fill="#eef2f7" stroke="#9aa5b1"/>
-      <text x="73" y="52" text-anchor="middle" font-size="11" fill="#1d232a">Designer</text>
-      <text x="73" y="68" text-anchor="middle" font-size="10" fill="#5a616c">authors in Revit</text>
-      <path d="M118 57 H148" stroke="#1d232a" stroke-width="1.5" marker-end="url(#wmCArr)"/>
-      <rect x="150" y="24" width="140" height="66" rx="6" fill="#fff7ef" stroke="#e07b28" stroke-width="1.5"/>
-      <text x="220" y="44" text-anchor="middle" font-size="11" fill="#e07b28">Fixed schema</text>
-      <text x="220" y="60" text-anchor="middle" font-size="10" fill="#1d232a">walls · doors · types</text>
-      <text x="220" y="76" text-anchor="middle" font-size="10" fill="#5a616c">built before / during design</text>
-      <path d="M220 90 V112" stroke="#1d232a" stroke-width="1.5" marker-end="url(#wmCArr)"/>
-      <rect x="70" y="116" width="180" height="54" rx="6" fill="#f4f7fb" stroke="#9aa5b1"/>
-      <text x="160" y="138" text-anchor="middle" font-size="11" fill="#1d232a">Model exists if someone built it</text>
-      <text x="160" y="156" text-anchor="middle" font-size="10" fill="#e07b28">Often late, coarse, or missing at bid</text>
+      <g class="wm-step" data-s="1">
+        <rect x="28" y="28" width="90" height="58" rx="6" fill="#eef2f7" stroke="#9aa5b1"/>
+        <text x="73" y="52" text-anchor="middle" font-size="11" fill="#1d232a">Designer</text>
+        <text x="73" y="68" text-anchor="middle" font-size="10" fill="#5a616c">authors in Revit</text>
+      </g>
+      <path class="wm-step" data-s="2" d="M118 57 H148" stroke="#1d232a" stroke-width="1.5" marker-end="url(#wmCArr)"/>
+      <g class="wm-step" data-s="2">
+        <rect x="150" y="24" width="140" height="66" rx="6" fill="#fff7ef" stroke="#e07b28" stroke-width="1.5"/>
+        <text x="220" y="44" text-anchor="middle" font-size="11" fill="#e07b28">Fixed schema</text>
+        <text x="220" y="60" text-anchor="middle" font-size="10" fill="#1d232a">walls · doors · types</text>
+        <text x="220" y="76" text-anchor="middle" font-size="10" fill="#5a616c">before / during design</text>
+      </g>
+      <path class="wm-step" data-s="3" d="M220 90 V112" stroke="#1d232a" stroke-width="1.5" marker-end="url(#wmCArr)"/>
+      <g class="wm-step" data-s="3">
+        <rect x="70" y="116" width="180" height="54" rx="6" fill="#f4f7fb" stroke="#9aa5b1"/>
+        <text x="160" y="138" text-anchor="middle" font-size="11" fill="#1d232a">Exists if someone built it</text>
+        <text x="160" y="156" text-anchor="middle" font-size="10" fill="#e07b28">Often late, coarse, or missing</text>
+      </g>
       <defs>
         <marker id="wmCArr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#1d232a"/></marker>
       </defs>
     </svg>
-    <div class="wm-contrast__note">People fill a schema. Cost lands on the author. Estimators wait on a handoff that often never comes.</div>
+    <div class="wm-contrast__note">People fill a schema. Estimators wait on a handoff that often never comes.</div>
   </div>
-  <div class="wm-contrast__pane wm-contrast__pane--right" id="wmCRight">
+  <div class="wm-contrast__pane wm-contrast__pane--right">
     <div class="wm-contrast__title">Learned world model</div>
-    <svg class="wm-contrast__svg" viewBox="0 0 320 210" role="img" aria-label="A model learned from drawings and specs, queried by an estimator">
+    <svg class="wm-contrast__svg" viewBox="0 0 320 210" role="img" aria-label="A model learned from drawings and specs">
       <rect x="8" y="8" width="304" height="194" rx="10" fill="#fbfcfe" stroke="#d5dbe3"/>
-      <rect x="22" y="26" width="70" height="36" rx="5" fill="#eef2f7" stroke="#9aa5b1"/>
-      <text x="57" y="48" text-anchor="middle" font-size="10" fill="#1d232a">PDFs</text>
-      <rect x="100" y="26" width="70" height="36" rx="5" fill="#eef2f7" stroke="#9aa5b1"/>
-      <text x="135" y="48" text-anchor="middle" font-size="10" fill="#1d232a">Specs</text>
-      <rect x="178" y="26" width="70" height="36" rx="5" fill="#eef2f7" stroke="#9aa5b1"/>
-      <text x="213" y="48" text-anchor="middle" font-size="10" fill="#1d232a">Addenda</text>
-      <rect x="256" y="26" width="42" height="36" rx="5" fill="#eef2f7" stroke="#9aa5b1"/>
-      <text x="277" y="48" text-anchor="middle" font-size="10" fill="#1d232a">Photos</text>
-      <path d="M160 62 V84" stroke="#1d232a" stroke-width="1.5" marker-end="url(#wmCArr2)"/>
-      <rect x="90" y="88" width="140" height="40" rx="6" fill="#eaf4fc" stroke="#1f5fa8" stroke-width="1.5"/>
-      <text x="160" y="106" text-anchor="middle" font-size="11" fill="#1f5fa8">Learned from what exists</text>
-      <text x="160" y="120" text-anchor="middle" font-size="10" fill="#1d232a">Available the day sheets arrive</text>
-      <path d="M160 128 V146" stroke="#1d232a" stroke-width="1.5" marker-end="url(#wmCArr2)"/>
-      <rect x="40" y="150" width="240" height="40" rx="6" fill="#fff7ef" stroke="#e07b28"/>
-      <text x="160" y="168" text-anchor="middle" font-size="11" fill="#1d232a">Ask · see sources · check · correct</text>
-      <text x="160" y="182" text-anchor="middle" font-size="10" fill="#5a616c">Human role: questions and review</text>
+      <g class="wm-step" data-s="1">
+        <rect x="22" y="26" width="70" height="36" rx="5" fill="#eef2f7" stroke="#9aa5b1"/>
+        <text x="57" y="48" text-anchor="middle" font-size="10" fill="#1d232a">PDFs</text>
+        <rect x="100" y="26" width="70" height="36" rx="5" fill="#eef2f7" stroke="#9aa5b1"/>
+        <text x="135" y="48" text-anchor="middle" font-size="10" fill="#1d232a">Specs</text>
+        <rect x="178" y="26" width="70" height="36" rx="5" fill="#eef2f7" stroke="#9aa5b1"/>
+        <text x="213" y="48" text-anchor="middle" font-size="10" fill="#1d232a">Addenda</text>
+        <rect x="256" y="26" width="42" height="36" rx="5" fill="#eef2f7" stroke="#9aa5b1"/>
+        <text x="277" y="48" text-anchor="middle" font-size="10" fill="#1d232a">Photos</text>
+      </g>
+      <path class="wm-step" data-s="2" d="M160 62 V84" stroke="#1d232a" stroke-width="1.5" marker-end="url(#wmCArr2)"/>
+      <g class="wm-step" data-s="2">
+        <rect x="90" y="88" width="140" height="40" rx="6" fill="#eaf4fc" stroke="#1f5fa8" stroke-width="1.5"/>
+        <text x="160" y="106" text-anchor="middle" font-size="11" fill="#1f5fa8">Learned from what exists</text>
+        <text x="160" y="120" text-anchor="middle" font-size="10" fill="#1d232a">Ready when the sheets arrive</text>
+      </g>
+      <path class="wm-step" data-s="3" d="M160 128 V146" stroke="#1d232a" stroke-width="1.5" marker-end="url(#wmCArr2)"/>
+      <g class="wm-step" data-s="3">
+        <rect x="40" y="150" width="240" height="40" rx="6" fill="#fff7ef" stroke="#e07b28"/>
+        <text x="160" y="168" text-anchor="middle" font-size="11" fill="#1d232a">Ask · see sources · check · correct</text>
+        <text x="160" y="182" text-anchor="middle" font-size="10" fill="#5a616c">Human role: questions and review</text>
+      </g>
       <defs>
         <marker id="wmCArr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#1d232a"/></marker>
       </defs>
     </svg>
-    <div class="wm-contrast__note">The model is inferred from contract documents. The hard part shifts to asking well and checking answers.</div>
+    <div class="wm-contrast__note">Inferred from contract documents. People ask and check.</div>
   </div>
 </div>
-<div class="wm-contrast__demo">
-  <label for="wmCAsk">Example question on a mock sheet</label>
-  <div class="wm-iface-ask">
-    <select id="wmCAsk">
-      <option value="0">How many LF of wall type 3B on this level?</option>
-      <option value="1">What changed in Addendum 2 on this sheet?</option>
-      <option value="2">Which rooms have no floor finish specified?</option>
-    </select>
-    <button type="button" id="wmCGo">Ask</button>
+<div class="wm-contrast__workflow" aria-hidden="true">
+  <div class="wm-wf wm-wf--before">
+    <span class="wm-wf__label">Before</span>
+    <span class="wm-wf__line">Wait for a model · remodel · measure by hand · bid deadline</span>
   </div>
-  <div class="wm-answer" id="wmCAns"><i class="wm-muted">Answers come with a quantity, a source sheet, and a confidence the estimator can correct.</i></div>
+  <div class="wm-wf wm-wf--after">
+    <span class="wm-wf__label">After</span>
+    <span class="wm-wf__line">Sheets land · ask · open the source · correct · ship the number</span>
+  </div>
 </div>
-<div class="wm-cap">Illustration (conceptual). Left: people author a model from a fixed schema. Right: a learned model is built from the documents that already exist, and people ask and check.</div>
+<div class="wm-cap">Illustration (conceptual). Left: people author a model from a fixed schema. Right: a learned model is built from the documents that already exist.</div>
 </div>
 <script>
 (function(){
-  const answers=[
-    '<b>Wall type 3B: 410 LF</b><br>Source: A-201 plan, partition schedule on A-601<br>Confidence: high',
-    '<b>Addendum 2 moved one 3B partition</b><br>Source: A-201 rev 2 vs rev 1<br>Wall 3B change: +18 LF',
-    '<b>Rooms 102 and 105: no floor finish</b><br>Source: A-201, finish schedule A-801<br>Confidence: medium; check general notes'
-  ];
-  const btn=document.getElementById('wmCGo');
-  const sel=document.getElementById('wmCAsk');
-  const ans=document.getElementById('wmCAns');
-  if(!btn||!sel||!ans) return;
-  btn.onclick=function(){
-    const i=+sel.value;
-    ans.innerHTML=answers[i]+'<br><span class="wm-iface-actions">[accept] [correct] [open sheet]</span>';
-    document.getElementById('wmCRight').classList.add('wm-contrast__pane--active');
-  };
+  var root=document.getElementById('wmContrastSteps');
+  if(!root) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ root.setAttribute('data-step','3'); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var start=0;
+      var tick=function(){
+        start+=1;
+        root.setAttribute('data-step', String(start));
+        if(start<3) setTimeout(tick, 420);
+      };
+      tick();
+      io.disconnect();
+    });
+  },{threshold:0.35});
+  io.observe(root);
 })();
 </script>

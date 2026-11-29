@@ -500,3 +500,147 @@ $wm-canvas-text: #1d232a;
 @media (prefers-color-scheme: light) {
   // hermit-v2 is dark-first; keep widget canvases light either way.
 }
+
+// --- Phase-1 chrome: progress, reveals, thesis pull, contrast steps ---
+
+.wm-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 100;
+  pointer-events: none;
+  background: transparent;
+
+  i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, $wm-accent-deep, $wm-accent);
+  }
+}
+
+.content > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.85;
+  padding: 0.08em 0.12em 0 0;
+  font-weight: 600;
+  color: $wm-accent;
+}
+
+.wm-thesis {
+  margin: 1.8em 0 2.2em;
+  padding: 1.15em 1.35em;
+  border-left: 4px solid $wm-warm;
+  background: linear-gradient(135deg, rgba(224, 123, 40, 0.1), rgba(0, 0, 0, 0.22));
+  border-radius: 0 12px 12px 0;
+  font-size: 1.12em;
+  line-height: 1.55;
+  color: $wm-text;
+
+  p {
+    margin: 0;
+  }
+
+  .wm-thesis__mark {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $wm-muted;
+    margin-bottom: 0.55em;
+  }
+}
+
+.wm-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.wm-reveal.wm-in {
+  opacity: 1;
+  transform: none;
+}
+
+.wm-contrast .wm-step {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.wm-contrast[data-step="1"] .wm-step[data-s="1"],
+.wm-contrast[data-step="2"] .wm-step[data-s="1"],
+.wm-contrast[data-step="2"] .wm-step[data-s="2"],
+.wm-contrast[data-step="3"] .wm-step {
+  opacity: 1;
+}
+
+.wm-contrast__workflow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.wm-wf {
+  flex: 1 1 240px;
+  border-radius: 8px;
+  padding: 10px 12px;
+  border: 1px solid $wm-panel-border;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.wm-wf__label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $wm-muted;
+  margin-bottom: 4px;
+}
+
+.wm-wf__line {
+  font-size: 13px;
+  color: $wm-text;
+  line-height: 1.4;
+}
+
+.wm-wf--after {
+  border-color: rgba(94, 176, 224, 0.55);
+}
+
+.wm-embed {
+  border: 1px solid $wm-panel-border;
+  border-radius: 12px;
+  padding: 12px 12px 8px;
+  background: rgba(0, 0, 0, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  .wm-embed__caption {
+    padding: 0 4px 4px;
+  }
+}
+
+.wm-scaps {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .wm-contrast .wm-step {
+    opacity: 1;
+    transition: none;
+  }
+
+  .wm-progress {
+    display: none;
+  }
+}
