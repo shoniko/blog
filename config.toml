@@ -14,6 +14,12 @@ enableEmoji = true  # Shorthand emojis in content files - https://gohugo.io/func
 # disqusShortname = ""
 publishDir = "public"
 
+# Allow raw HTML in Markdown (figures, styled quotes in posts)
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
 [author]
   name = "Oleksandr Paraska"
 

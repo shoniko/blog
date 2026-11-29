@@ -1,0 +1,18 @@
+<div class="wm-widget" id="w-perm">
+<span class="wm-label">Conceptual illustration</span>
+<h4>Object permanence and "surprise"</h4>
+<canvas id="permCanvas" width="560" height="180"></canvas>
+<div style="margin-top:6px">Model surprise (prediction error)</div><div class="wm-meter"><div id="permMeter"></div></div>
+<div><button id="permOk">Play possible video</button><button class="sec" id="permBad">Play impossible video (ball vanishes)</button></div>
+<div class="wm-cap">This is the violation-of-expectation test used with infants and, in Garrido et al. (2025), with V-JEPA: a model that has learned object permanence predicts the ball will come out from behind the screen, so the impossible version produces a spike in prediction error. The meter here is scripted to show the idea, not real model output.</div>
+</div>
+<script>
+(function(){const c=document.getElementById('permCanvas'),g=c.getContext('2d'),m=document.getElementById('permMeter');let t=0,mode=null;
+function draw(){g.clearRect(0,0,560,180);g.fillStyle='#f6f3ee';g.fillRect(0,150,560,30);const bx=30+t*4.6;
+const behind=bx>220&&bx<340;const show=!(mode==='bad'&&bx>=220);if(show&&!behind){g.fillStyle='#e07b28';g.beginPath();g.arc(bx,130,18,0,7);g.fill();}
+g.fillStyle='#9aa5b1';g.fillRect(210,40,140,112);g.fillStyle='#fff';g.font='13px Helvetica';g.fillText('screen',258,100);
+let s=0;if(mode==='bad'&&bx>350)s=Math.min(1,(bx-350)/60);m.style.width=(s*100)+'%';
+g.fillStyle='#1d232a';g.font='12px Helvetica';g.fillText(mode==='bad'?'impossible: the ball never reappears':(mode?'possible: the ball comes out the other side':''),10,20);}
+function step(){if(mode&&t<115)t++;draw();requestAnimationFrame(step);}
+document.getElementById('permOk').onclick=()=>{mode='ok';t=0;};document.getElementById('permBad').onclick=()=>{mode='bad';t=0;};step();})();
+</script>

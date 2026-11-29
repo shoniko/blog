@@ -1,0 +1,19 @@
+<div class="wm-widget" id="w-table">
+<span class="wm-label">Conceptual illustration</span>
+<h4>"I put it on the table and I push the table"</h4>
+<canvas id="tableCanvas" width="560" height="200"></canvas>
+<div><button id="tbPush">Push the table</button><button class="sec" id="tbReset">Reset</button><label style="margin-left:8px"><input type="checkbox" id="tbHard"> push hard and suddenly</label></div>
+<div class="wm-cap">With a gentle push, friction carries the cup along. With a sudden hard push the table can slide out from under it. Knowing this is a tiny piece of a world model. LeCun argued no text-trained model would learn it. Later models reason about cases like this in words (see the GPT-4 stacking example), though answering in words is not the same as having a physical model.</div>
+</div>
+<script>
+(function(){const c=document.getElementById('tableCanvas'),g=c.getContext('2d');let tx=120,cx=0,v=0,cv=0,anim=false;
+function draw(){g.clearRect(0,0,560,200);g.fillStyle='#f6f3ee';g.fillRect(0,170,560,30);
+g.fillStyle='#8a6a48';g.fillRect(tx,110,200,12);g.fillRect(tx+12,122,10,48);g.fillRect(tx+178,122,10,48);
+const cupX=tx+90+cx;const onTable=cupX>tx-5&&cupX<tx+200;const cy=onTable?80:140;
+g.fillStyle='#1f5fa8';g.fillRect(cupX,cy,22,30);g.strokeStyle='#1f5fa8';g.lineWidth=3;g.beginPath();g.arc(cupX+24,cy+14,7,-1.4,1.4);g.stroke();
+g.fillStyle='#e07b28';if(anim&&v>0.2){g.beginPath();g.moveTo(tx-40,116);g.lineTo(tx-8,116);g.lineTo(tx-16,108);g.moveTo(tx-8,116);g.lineTo(tx-16,124);g.strokeStyle='#e07b28';g.stroke();}
+g.fillStyle='#1d232a';g.font='12px Helvetica';g.fillText(onTable?'cup moves with the table':'cup left behind',10,20);}
+function step(){if(anim){tx+=v;const hard=document.getElementById('tbHard').checked;if(hard){cv=0;cx-=v;}v*=0.94;if(v<0.05)anim=false;}draw();requestAnimationFrame(step);}
+document.getElementById('tbPush').onclick=()=>{v=document.getElementById('tbHard').checked?16:4;anim=true;};
+document.getElementById('tbReset').onclick=()=>{tx=120;cx=0;v=0;anim=false;};step();})();
+</script>

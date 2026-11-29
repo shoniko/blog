@@ -1,0 +1,11 @@
+{{- $class := .Get "class" | default "wm-quote" -}}
+{{- $raw := .Inner | strings.TrimSpace -}}
+<blockquote class="{{ $class }}">
+{{- if strings.Contains $raw "<footer>" -}}
+  {{- $parts := split $raw "<footer>" -}}
+  <p>{{ index $parts 0 | strings.TrimSpace | safeHTML }}</p>
+  <footer>{{ (replace (index $parts 1) "</footer>" "") | strings.TrimSpace | safeHTML }}</footer>
+{{- else -}}
+  <p>{{ $raw | safeHTML }}</p>
+{{- end -}}
+</blockquote>

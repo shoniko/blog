@@ -1,0 +1,33 @@
+{{- with .Page.Resources.GetMatch "illus_othello.png" -}}
+<noscript>
+  <figure class="wm-figure wm-figure--still">
+    <img src="{{ .RelPermalink }}" alt="Othello-GPT concept" loading="lazy" width="{{ .Width }}" height="{{ .Height }}">
+  </figure>
+</noscript>
+{{- end -}}
+<div class="wm-widget" id="w-othello">
+<span class="wm-label">Conceptual illustration</span>
+<h4>Othello-GPT: moves in, a board appears inside</h4>
+<div class="wm-row"><div class="wm-col"><b>What the model sees</b> (move tokens only)<div class="wm-tokens" id="othTok"></div></div>
+<div class="wm-col"><b>What researchers read out of its activations</b><canvas id="othCanvas" width="264" height="264"></canvas></div></div>
+<div><button id="othNext">Next move</button><button class="sec" id="othPlay">Auto-play</button><button class="sec" id="othReset">Reset</button></div>
+<div class="wm-cap">The model in Li et al. (2023) was trained only to predict legal next moves from move lists. It was never shown a board, yet a probe could recover the board from inside it, and editing that internal board changed its predictions. Here the board is computed by real Othello rules to show what was recovered; this is not the model itself.</div>
+</div>
+<script>
+(function(){const N=8,c=document.getElementById('othCanvas'),g=c.getContext('2d'),tok=document.getElementById('othTok');let b,p,moves,timer=null;
+const D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+function reset(){b=Array.from({length:N},()=>Array(N).fill(0));b[3][3]=b[4][4]=-1;b[3][4]=b[4][3]=1;p=1;moves=[];draw();tok.innerHTML='<i class="wm-muted">start</i>';}
+function flips(r,c0,pl){if(b[r][c0])return[];let all=[];for(const[dr,dc]of D){let rr=r+dr,cc=c0+dc,f=[];while(rr>=0&&rr<N&&cc>=0&&cc<N&&b[rr][cc]===-pl){f.push([rr,cc]);rr+=dr;cc+=dc;}if(f.length&&rr>=0&&rr<N&&cc>=0&&cc<N&&b[rr][cc]===pl)all=all.concat(f);}return all;}
+let seed=11;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+function next(){let legal=[];for(let r=0;r<N;r++)for(let k=0;k<N;k++){const f=flips(r,k,p);if(f.length)legal.push([r,k,f]);}
+if(!legal.length){p=-p;for(let r=0;r<N;r++)for(let k=0;k<N;k++){const f=flips(r,k,p);if(f.length)legal.push([r,k,f]);}if(!legal.length){stop();return;}}
+const [r,k,f]=legal[Math.floor(rnd()*legal.length)];b[r][k]=p;f.forEach(([a,bb])=>b[a][bb]=p);p=-p;const name='ABCDEFGH'[k]+(r+1);moves.push(name);
+tok.innerHTML=moves.map((m,i)=>'<span class="wm-tok'+(i===moves.length-1?' new':'')+'">'+m+'</span>').join('');draw([r,k]);}
+function draw(last){const s=33;g.fillStyle='#2e7d4f';g.fillRect(0,0,264,264);g.strokeStyle='#1b4d30';for(let i=0;i<=N;i++){g.beginPath();g.moveTo(i*s,0);g.lineTo(i*s,264);g.stroke();g.beginPath();g.moveTo(0,i*s);g.lineTo(264,i*s);g.stroke();}
+for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(b[r][k]){g.beginPath();g.arc(k*s+s/2,r*s+s/2,12,0,7);g.fillStyle=b[r][k]>0?'#111':'#fff';g.fill();}
+if(last){g.strokeStyle='#e07b28';g.lineWidth=3;g.strokeRect(last[1]*s+2,last[0]*s+2,s-4,s-4);g.lineWidth=1;}}
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('othPlay').textContent='Auto-play';}}
+document.getElementById('othNext').onclick=()=>{stop();next();};
+document.getElementById('othPlay').onclick=e=>{if(timer){stop();}else{timer=setInterval(next,700);e.target.textContent='Pause';}};
+document.getElementById('othReset').onclick=()=>{stop();seed=11;reset();};reset();})();
+</script>

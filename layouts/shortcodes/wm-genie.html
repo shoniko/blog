@@ -1,0 +1,41 @@
+<div class="wm-widget" id="w-genie">
+<span class="wm-label">Conceptual illustration</span>
+<h4>A game-style world model, in a loop</h4>
+<div class="wm-row"><div class="wm-col" style="flex:2 1 380px">
+<canvas id="genieCanvas" width="560" height="300"></canvas>
+<div><button data-a="L">&#9664; left</button><button data-a="R">right &#9654;</button><button data-a="J">jump</button><button class="sec" data-a="E">promptable event: "make it snow"</button></div>
+</div><div class="wm-col">
+<svg viewBox="0 0 260 230" id="genieLoop">
+<defs><marker id="ga" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d232a"/></marker></defs>
+<rect x="70" y="10" width="120" height="40" rx="8" fill="#eef2f7" stroke="#9aa5b1"/><text x="130" y="35" text-anchor="middle" font-size="13">your action</text>
+<rect x="150" y="95" width="105" height="40" rx="8" fill="#f4f7fb" stroke="#1f5fa8" stroke-width="2" id="gl-model"/><text x="202" y="113" text-anchor="middle" font-size="12" fill="#1f5fa8">world model</text><text x="202" y="128" text-anchor="middle" font-size="11" fill="#1f5fa8">predicts</text>
+<rect x="70" y="180" width="120" height="40" rx="8" fill="#eef2f7" stroke="#9aa5b1"/><text x="130" y="205" text-anchor="middle" font-size="13">next frame</text>
+<rect x="5" y="95" width="105" height="40" rx="8" fill="#eef2f7" stroke="#9aa5b1"/><text x="57" y="113" text-anchor="middle" font-size="12">memory of</text><text x="57" y="128" text-anchor="middle" font-size="12">past frames</text>
+<path d="M190,40 Q230,55 215,92" stroke="#1d232a" fill="none" marker-end="url(#ga)"/>
+<path d="M210,137 Q220,180 192,195" stroke="#1d232a" fill="none" marker-end="url(#ga)"/>
+<path d="M70,200 Q20,185 45,138" stroke="#1d232a" fill="none" marker-end="url(#ga)"/>
+<path d="M60,93 Q50,40 68,33" stroke="#1d232a" fill="none" marker-end="url(#ga)"/>
+</svg>
+</div></div>
+<div class="wm-cap">Systems like Genie 3 generate each new frame from your action and what came before, instead of running a hand-built game engine. This toy draws its world procedurally to show the loop; it is not a neural network.</div>
+</div>
+<script>
+(function(){
+const c=document.getElementById('genieCanvas'),g=c.getContext('2d');let x=0,vy=0,y=0,snow=false,flakes=[],pulse=0;
+function h(n){const s=Math.sin(n*12.9898)*43758.5453;return s-Math.floor(s);}
+function ground(wx){return 220+Math.sin(wx/90)*18+Math.sin(wx/37)*8;}
+function draw(){g.clearRect(0,0,560,300);const sky=g.createLinearGradient(0,0,0,300);sky.addColorStop(0,snow?'#cfd8e3':'#bfe0ff');sky.addColorStop(1,'#fff');g.fillStyle=sky;g.fillRect(0,0,560,300);
+for(let i=-2;i<10;i++){const tx=Math.floor(x/90)+i,px=tx*90-x*0.5%90;if(h(tx)>0.4){g.fillStyle=snow?'#e8eef4':'#9ec3e6';g.beginPath();g.moveTo(px,200);g.lineTo(px+60,200-60*h(tx+3)-30);g.lineTo(px+120,200);g.fill();}}
+g.fillStyle=snow?'#f4f7fb':'#6fae5b';g.beginPath();g.moveTo(0,300);for(let sx=0;sx<=560;sx+=8)g.lineTo(sx,ground(sx+x));g.lineTo(560,300);g.fill();
+for(let i=-1;i<9;i++){const tx=Math.floor(x/70)+i,px=tx*70-x;if(h(tx*7.1)>0.55){const gy=ground(px+x);g.fillStyle='#7a5230';g.fillRect(px+20,gy-30,6,30);g.fillStyle=snow?'#dfe7ef':'#2f7d3e';g.beginPath();g.arc(px+23,gy-38,16,0,7);g.fill();}}
+const py=ground(280+x)-18-y;g.fillStyle='#e07b28';g.beginPath();g.arc(280,py,12,0,7);g.fill();
+if(snow){flakes.forEach(f=>{g.fillStyle='#fff';g.fillRect(f.x,f.y,3,3);});}
+g.fillStyle='rgba(31,95,168,'+(0.15+pulse*0.6)+')';g.fillRect(0,0,560,4);
+g.fillStyle='#1d232a';g.font='12px Helvetica';g.fillText('frame generated from action + memory',10,20);}
+function step(){if(y>0||vy>0){y+=vy;vy-=0.8;if(y<0){y=0;vy=0;}}if(snow){if(flakes.length<120)flakes.push({x:Math.random()*560,y:0});flakes.forEach(f=>{f.y+=2;f.x+=Math.sin(f.y/20);if(f.y>300)f.y=0;});}pulse*=0.9;draw();requestAnimationFrame(step);}
+function act(a){pulse=1;const m=document.getElementById('gl-model');m.setAttribute('fill','#fde3cc');setTimeout(()=>m.setAttribute('fill','#f4f7fb'),250);
+let n=0;const t=setInterval(()=>{if(a==='L')x-=6;if(a==='R')x+=6;if(++n>10)clearInterval(t);},30);if(a==='J'&&y===0)vy=10;if(a==='E')snow=!snow;}
+document.querySelectorAll('#w-genie button').forEach(b=>b.onclick=()=>act(b.dataset.a));
+c.tabIndex=0;c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')act('L');if(e.key==='ArrowRight')act('R');if(e.key===' '){act('J');e.preventDefault();}});
+step();})();
+</script>
