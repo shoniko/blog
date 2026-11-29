@@ -16,9 +16,9 @@ custom_css:
 
 {{< wm-chrome >}}
 
-What happens if someone pushes a cup off a table?
+People and animals build a picture of how the world works. Push a cup off a table and it falls. A ball that rolls behind a screen is still there and should come out the other side. Push the table and the cup on it moves too. That picture comes from watching things happen. It gets used constantly to predict what comes next.
 
-It falls. A ball that rolls behind a screen is still there. Push the table and the cup moves with it. People and animals pick that up by watching. AI researchers call the same kind of picture a world model - a learned map of how an environment behaves, good enough to answer "what if?".
+AI researchers call that kind of picture a world model - a learned map of how an environment behaves, good enough to answer "what if?".
 
 I work on AI that reads construction drawings at Togal.AI. Estimators use that kind of tooling for takeoff - measuring quantities from sheets before a bid. I think interfaces to world models are the future. More of these models keep showing up. Genie, V-JEPA, World Labs' Marble, the usual language models. Construction should ride that wave and put them to work on drawings, rather than try to own the model itself.
 
