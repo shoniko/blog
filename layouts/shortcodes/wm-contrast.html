@@ -77,13 +77,15 @@
 </div>
 <script>
 (function(){
-  var root=document.getElementById('wmContrastSteps');
-  if(!root) return;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ root.setAttribute('data-step','3'); return; }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return;
+  function boot(){
+    var root=document.getElementById('wmContrastSteps');
+    if(!root) return;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ root.setAttribute('data-step','3'); return; }
+    var started=false;
+    function run(){
+      if(started) return;
+      started=true;
       var start=0;
       var tick=function(){
         start+=1;
@@ -91,9 +93,18 @@
         if(start<3) setTimeout(tick, 420);
       };
       tick();
-      io.disconnect();
-    });
-  },{threshold:0.35});
-  io.observe(root);
+    }
+    if(!('IntersectionObserver' in window)){ run(); return; }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        run();
+        io.disconnect();
+      });
+    },{threshold:0.15, rootMargin:'0px 0px -10% 0px'});
+    io.observe(root);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
