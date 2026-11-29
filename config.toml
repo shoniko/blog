@@ -20,6 +20,12 @@ publishDir = "public"
     [markup.goldmark.renderer]
       unsafe = true
 
+[privacy]
+  [privacy.youtube]
+    privacyEnhanced = true
+  [privacy.x]
+    enableDNT = true
+
 [author]
   name = "Oleksandr Paraska"
 

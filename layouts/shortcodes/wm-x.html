@@ -1,0 +1,84 @@
+{{- /*
+  Official X embed via oembed (same endpoint as Hugo's built-in `x` shortcode),
+  with omit_script so widgets.js loads once, plus a styled readable fallback.
+  Params: user, id, caption, author (optional), date (optional)
+*/ -}}
+{{- $user := .Get "user" -}}
+{{- $id := .Get "id" -}}
+{{- $caption := .Get "caption" -}}
+{{- $author := .Get "author" | default (printf "@%s" $user) -}}
+{{- $date := .Get "date" | default "" -}}
+{{- $url := printf "https://x.com/%s/status/%s" $user $id -}}
+{{- $dnt := true -}}
+{{- $query := querify "url" $url "dnt" $dnt "omit_script" true -}}
+{{- $request := printf "https://publish.x.com/oembed?%s" $query -}}
+{{- $oembedHTML := "" -}}
+{{- with try (resources.GetRemote $request) -}}
+  {{- with .Err -}}
+    {{- warnf "wm-x: oembed failed for %s: %s" $url . -}}
+  {{- else with .Value -}}
+    {{- $oembedHTML = (. | transform.Unmarshal).html -}}
+  {{- end -}}
+{{- end -}}
+<figure class="wm-embed wm-embed--x">
+  {{- if $oembedHTML -}}
+    <div class="wm-embed__frame">{{ $oembedHTML | safeHTML }}</div>
+  {{- else -}}
+    <blockquote class="wm-quote wm-quote--tweet wm-embed__fallback">
+      {{- with .Inner -}}
+        <p>{{ . | strings.TrimSpace | safeHTML }}</p>
+      {{- else -}}
+        <p>View post on X</p>
+      {{- end -}}
+      <footer>
+        {{- if $date -}}
+          <a href="{{ $url }}" target="_blank" rel="noopener">{{ $author }}, {{ $date }}</a>
+        {{- else -}}
+          <a href="{{ $url }}" target="_blank" rel="noopener">{{ $author }}</a>
+        {{- end -}}
+      </footer>
+    </blockquote>
+  {{- end -}}
+  {{- /* Always keep a noscript / non-JS readable link even when oembed succeeded */ -}}
+  <noscript>
+    <blockquote class="wm-quote wm-quote--tweet">
+      {{- with .Inner -}}<p>{{ . | strings.TrimSpace | safeHTML }}</p>{{- end -}}
+      <footer><a href="{{ $url }}" target="_blank" rel="noopener">{{ $author }}{{ with $date }}, {{ . }}{{ end }}</a></footer>
+    </blockquote>
+  </noscript>
+  {{- with $caption -}}
+    <figcaption class="wm-embed__caption">{{ . | safeHTML }}</figcaption>
+  {{- end -}}
+</figure>
+{{- /* Lazy-load platform widgets.js once per page */ -}}
+{{- if not (.Page.Store.Get "wm_x_widgets_js") -}}
+  {{- .Page.Store.Set "wm_x_widgets_js" true -}}
+  <script>
+  (function () {
+    if (window.__wmXWidgetsLoading) return;
+    window.__wmXWidgetsLoading = true;
+    function load() {
+      if (document.querySelector('script[data-wm-x-widgets]')) return;
+      var s = document.createElement('script');
+      s.src = 'https://platform.twitter.com/widgets.js';
+      s.async = true;
+      s.charset = 'utf-8';
+      s.setAttribute('data-wm-x-widgets', '1');
+      document.body.appendChild(s);
+    }
+    if ('IntersectionObserver' in window) {
+      var nodes = document.querySelectorAll('.wm-embed--x .twitter-tweet, .wm-embed--x blockquote');
+      if (!nodes.length) { load(); return; }
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { io.disconnect(); load(); break; }
+        }
+      }, { rootMargin: '200px' });
+      nodes.forEach(function (n) { io.observe(n); });
+    } else {
+      if (document.readyState === 'complete') load();
+      else window.addEventListener('load', load);
+    }
+  })();
+  </script>
+{{- end -}}

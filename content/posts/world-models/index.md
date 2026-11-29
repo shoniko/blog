@@ -24,7 +24,13 @@ This post is about how machines started building world models, and why that matt
 
 The idea of giving a machine a world model is not new. In 2018, David Ha and Jürgen Schmidhuber published a paper simply called "World Models." Their agent learned a compressed picture of a video game and could practice inside its own "dream" of it.
 
+{{< wm-original src="original/ha2018_world_model_overview.svg" alt="World Models agent overview: Vision V, Memory M, and Controller C" credit="David Ha & Jürgen Schmidhuber" href="https://worldmodels.github.io" license="CC BY 4.0" >}}
+Ha and Schmidhuber's agent overview — vision, memory, and controller looping through a learned model of the game.
+{{< /wm-original >}}
+
 Today this works at a much larger scale. Google DeepMind's Genie 3 (August 2025) generates interactive worlds from a text prompt that you can move around in. Meta's V-JEPA 2 learns from over a million hours of video and, with a small amount of robot data, can plan pick-and-place actions on robot arms in labs it has never seen.
+
+{{< wm-youtube id="PDKhUknuQDg" title="Genie 3: Creating dynamic worlds that you can navigate in real-time" caption="DeepMind's Genie 3 demo — interactive worlds generated from a prompt." >}}
 
 {{< wm-genie >}}
 
@@ -32,52 +38,53 @@ What these systems share with you is an internal picture of how a world works, w
 
 ## Learning a world from text alone
 
-Here is where it gets surprising. Large language models, the systems behind chatbots, are trained to do one thing: predict the next word. Many serious researchers argued this could never produce a real picture of the world. They pointed at real failures. But a pattern kept repeating: a capability was declared out of reach, then showed up in a bigger model.
+Here is where it gets surprising. Large language models, the systems behind chatbots, are trained to do one thing: predict the next word. Many serious researchers argued that this could never add up to a real picture of the world. Three moments show how that argument went.
 
-| They said | Then |
-|---|---|
-| **2020.** Emily Bender and Alexander Koller argued that "a system trained only on form has a priori no way to learn meaning." | **2023.** A GPT-style model trained only on Othello move lists was found to track the board internally (Li et al.). Llama-2 models were found to carry internal maps of space and time (Gurnee and Tegmark). |
-| **January 2022.** Yann LeCun said even "GPT-5000" would never learn that an object on a table moves when you push the table. | **March 2023.** Microsoft researchers showed GPT-4 reasoning about how to stack a book, 9 eggs, a laptop, a bottle and a nail in a stable way. |
-| **March 2022.** Gary Marcus wrote that "we may already be running into scaling limits in deep learning." | **July 2025.** An advanced Gemini model reached gold-medal standard at the International Mathematical Olympiad, working end to end in natural language. |
-| **February 2024.** François Chollet: "LLMs = 100% memorization." GPT-family models scored in the single digits on his ARC-AGI reasoning benchmark. | **December 2024.** OpenAI's o3 scored 75.7% on ARC-AGI-1's semi-private set, and 87.5% with far more compute. Chollet called it "a surprising and important step-function increase in AI capabilities." |
-
-Three of those, in the original words:
+**"Your GPT-5000 … is never gonna learn about this."** In January 2022, Yann LeCun described putting an object on a table and pushing the table:
 
 {{< wm-quote class="wm-quote" >}}
-"I take an object, I put it on the table, and I push the table. It's completely obvious to you that the object will be pushed with the table, right? Because it's sitting on it. Um, there's no text in the world, I believe, that explains this. And so if you train a machine as powerful as it could be, you know, your GPT-5000, or whatever it is, it's never gonna learn about this."
+"It's completely obvious to you that the object will be pushed with the table, right? Because it's sitting on it. Um, there's no text in the world, I believe, that explains this. And so if you train a machine as powerful as it could be, you know, your GPT-5000, or whatever it is, it's never gonna learn about this."
 
 <footer>Yann LeCun, Lex Fridman Podcast #258, 22 January 2022 (<a href="https://lexfridman.com/yann-lecun-2/" target="_blank" rel="noopener">episode</a>, <a href="https://en.wikiquote.org/wiki/Yann_LeCun" target="_blank" rel="noopener">transcription</a>)</footer>
 {{< /wm-quote >}}
 
-{{< wm-quote class="wm-quote" >}}
-"Indeed, we may already be running into scaling limits in deep learning, perhaps already approaching a point of diminishing returns."
-
-<footer>Gary Marcus, <a href="https://nautil.us/deep-learning-is-hitting-a-wall-238440/" target="_blank" rel="noopener">"Deep Learning Is Hitting a Wall,"</a> Nautilus, 10 March 2022</footer>
-{{< /wm-quote >}}
-
-{{< wm-quote class="wm-quote wm-quote--tweet" >}}
-"LLMs = 100% memorization. There is no other mechanism at work."
-
-<footer><a href="https://x.com/fchollet/status/1755270681359716611" target="_blank" rel="noopener">@fchollet, 7 February 2024</a></footer>
-{{< /wm-quote >}}
+Fourteen months later, Microsoft researchers asked GPT-4 how to stack a book, 9 eggs, a laptop, a bottle and a nail "in a stable manner." It put the book down as the base, arranged the eggs "in a 3 by 3 square" on top, and laid the closed laptop over them as a flat platform.
 
 {{< wm-table >}}
 
-None of them was simply wrong. GPT-4 was trained on images as well as text. o3's top ARC score used 172 times more compute than its standard run. LeCun's own lab later showed that a video model trained with his JEPA approach learns object permanence, the ball-behind-the-screen idea, while multimodal language models scored close to chance on the same tests. And Vafa and colleagues showed that models can pass world-model tests while their inner picture is far less coherent than it looks. Still, the direction tracks scale: more data and compute, more of the world picked up.
+**"No way to learn meaning."** In 2020, the linguists Emily Bender and Alexander Koller argued that "a system trained only on form has a priori no way to learn meaning." In 2023, Kenneth Li and colleagues trained a small GPT-style model on nothing but lists of Othello moves. It never saw a board. Yet researchers could read the board out of its internal state, and when they edited that internal board, the model's next moves changed to match. The same year, Wes Gurnee and Max Tegmark found internal maps of space and time inside Llama-2.
 
-{{< wm-perm >}}
+{{< wm-x user="wesg52" id="1709551516577902782" author="Wes Gurnee (@wesg52)" date="5 October 2023" caption="Gurnee &amp; Tegmark's map of world cities, read out of Llama-2's activations." >}}
+Do language models have an internal world model? A sense of time? At multiple spatiotemporal scales? In a new paper with @tegmark we provide evidence that they do by finding a literal map of the world inside the activations of Llama-2!
+{{< /wm-x >}}
 
-{{< wm-figure src="fig1_epoch_training_compute.png" alt="Training compute of notable AI models since 2010" >}}
-Figure 1. Training compute for notable AI models, log scale. Dashed lines mark LeCun's "GPT-5000" remark and the release of GPT-4. Source: <a href="https://epoch.ai/data/notable-ai-models" target="_blank" rel="noopener">Epoch AI, Data on Notable AI Models</a>.
-{{< /wm-figure >}}
-
-The Othello result is the cleanest example. The model only ever saw lists of moves. Yet researchers could read the board out of its internal state, and editing that internal board changed its next moves.
+{{< wm-x user="ke_li_2021" id="1584988721627430913" author="Kenneth Li (@ke_li_2021)" date="26 October 2022" caption="Kenneth Li's probe geometry for Othello-GPT — the board structure that shows up inside the network." >}}
+Othello-GPT probe geometry from the author's thread.
+{{< /wm-x >}}
 
 {{< wm-othello >}}
 
 {{< wm-illus-cap >}}
 Illustration (conceptual). A model sees only a list of moves, yet a board can be read out of its internal state. Based on Li et al. (2023).
 {{< /wm-illus-cap >}}
+
+**"100% memorization."** In February 2024, François Chollet posted: "LLMs = 100% memorization. There is no other mechanism at work." His ARC-AGI puzzles were built so memorization would not help, and GPT-family models scored in the single digits. In December 2024, OpenAI's o3 scored 75.7% on ARC-AGI-1's semi-private set, and 87.5% with far more compute. Chollet called it "a surprising and important step-function increase in AI capabilities."
+
+None of them was simply wrong. GPT-4 was trained on images as well as text, and o3's top ARC score used 172 times the compute of its standard run. LeCun's own lab later showed that a video model learns object permanence, the ball-behind-the-screen idea, on tests where multimodal language models scored close to chance. And Vafa and colleagues showed that a model can pass world-model tests while its inner map is far less coherent than it looks. Still, the direction tracks scale: more data and compute, more of the world picked up.
+
+{{< wm-x user="keyonV" id="1803838591371555252" author="Keyon Vafa (@keyonV)" date="20 June 2024" caption="Vafa et al.: a reconstructed map of Manhattan that looks right until you look closer — the 'inner map' can fool a test." >}}
+Reconstructed map of Manhattan from a transformer trained on taxi rides.
+{{< /wm-x >}}
+
+{{< wm-perm >}}
+
+{{< wm-x user="garridoq_" id="1891885225342390520" author="Quentin Garrido (@garridoq_)" date="18 February 2025" caption="Garrido et al.: prediction error spikes when a ball vanishes behind the screen — object permanence as surprise." >}}
+Intuitive physics understanding emerges from self-supervised pretraining on natural videos.
+{{< /wm-x >}}
+
+{{< wm-figure src="fig1_epoch_training_compute.png" alt="Training compute of notable AI models since 2010" >}}
+Figure 1. Training compute for notable AI models, log scale. Dashed lines mark LeCun's "GPT-5000" remark and the release of GPT-4. Source: <a href="https://epoch.ai/data/notable-ai-models" target="_blank" rel="noopener">Epoch AI, Data on Notable AI Models</a>.
+{{< /wm-figure >}}
 
 ## Different models, same picture
 
@@ -92,6 +99,10 @@ The follow-ups are concrete. In 2025, Rishi Jha, John Morris and colleagues tran
 
 <footer><a href="https://x.com/shoniko/status/2125705518123553066" target="_blank" rel="noopener">@shoniko, 25 November 2026</a>, quoting Hazy Research's "Plato's Key"</footer>
 {{< /wm-quote >}}
+
+{{< wm-x user="phillip_isola" id="1790488967827108304" author="Phillip Isola (@phillip_isola)" date="15 May 2024" caption="Phillip Isola on the Platonic Representation Hypothesis — as models scale, vision and language representations align." >}}
+LLM performance vs alignment to DINOv2.
+{{< /wm-x >}}
 
 {{< wm-plato >}}
 
@@ -190,7 +201,6 @@ Construction had a world model for years. It just had to be built by hand. That'
 
 **Quotes and posts**
 - Yann LeCun on Lex Fridman Podcast #258, 22 Jan 2022. https://lexfridman.com/yann-lecun-2/ ; transcription: https://en.wikiquote.org/wiki/Yann_LeCun
-- Gary Marcus, "Deep Learning Is Hitting a Wall," Nautilus, 10 Mar 2022. https://nautil.us/deep-learning-is-hitting-a-wall-238440/
 - @fchollet, 7 Feb 2024. https://x.com/fchollet/status/1755270681359716611
 - Bender, E. M. & Koller, A. (2020). "Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data." ACL 2020. https://aclanthology.org/2020.acl-main.463/
 - @shoniko, 28 Nov 2026. https://x.com/shoniko/status/2126652850663272789
@@ -207,7 +217,6 @@ Construction had a world model for years. It just had to be built by hand. That'
 - Li, K. et al. (2023). "Emergent World Representations." ICLR 2023. https://arxiv.org/abs/2210.13382
 - Gurnee, W. & Tegmark, M. (2023). "Language Models Represent Space and Time." https://arxiv.org/abs/2310.02207
 - Chollet, F. (20 Dec 2024). "OpenAI o3 Breakthrough High Score on ARC-AGI-Pub." https://arcprize.org/blog/oai-o3-pub-breakthrough
-- Google DeepMind (21 Jul 2025). "Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad." https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/
 - Garrido, Q. et al. (2025). "Intuitive physics understanding emerges from self-supervised pretraining on natural videos." https://arxiv.org/abs/2502.11831
 - Vafa, K. et al. (2024). "Evaluating the World Model Implicit in a Generative Model." NeurIPS 2024. https://arxiv.org/abs/2406.03689
 - Huh, M., Cheung, B., Wang, T. & Isola, P. (2024). "The Platonic Representation Hypothesis." ICML 2024. https://arxiv.org/abs/2405.07987
