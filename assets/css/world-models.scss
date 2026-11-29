@@ -339,6 +339,60 @@ $wm-canvas-text: #1d232a;
   color: $wm-muted;
 }
 
+.wm-contrast {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.wm-contrast__pane {
+  flex: 1 1 280px;
+  min-width: 0;
+  border: 1px solid $wm-panel-border;
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.12);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wm-contrast__pane--active {
+  border-color: $wm-accent;
+  box-shadow: 0 0 0 1px rgba(94, 176, 224, 0.35);
+}
+
+.wm-contrast__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: $wm-text;
+  margin-bottom: 8px;
+}
+
+.wm-contrast__svg {
+  width: 100%;
+  height: auto;
+  background: $wm-canvas-bg !important;
+}
+
+.wm-contrast__note {
+  font-size: 12.5px;
+  color: $wm-muted;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+.wm-contrast__demo {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid $wm-panel-border;
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+  }
+}
+
 // Original paper figures + third-party embeds
 .wm-embed {
   margin: 2em auto;
