@@ -1,5 +1,5 @@
 ---
-title: "World Models"
+title: "World Model Interfaces"
 date: 2026-11-29
 author: "Oleksandr Paraska"
 draft: false
@@ -8,8 +8,8 @@ tags:
   - world models
   - construction
   - BIM
-description: "I think interfaces to world models are the future. Construction should ride that wave."
-summary: "I think interfaces to world models are the future. Construction should ride that wave."
+description: "I think world model interfaces are the future. Construction should ride that wave."
+summary: "I think world model interfaces are the future. Construction should ride that wave."
 custom_css:
   - "css/world-models.scss"
 ---
@@ -20,7 +20,7 @@ People and animals build a picture of how the world works. Push a cup off a tabl
 
 AI researchers call that kind of picture a world model - a learned map of how an environment behaves, good enough to answer "what if?".
 
-I work on AI that reads construction drawings at Togal.AI. Estimators use that kind of tooling for takeoff - measuring quantities from sheets before a bid. I think interfaces to world models are the future. More of these models keep showing up. Genie, V-JEPA, World Labs' Marble, the usual language models. Construction should ride that wave and put them to work on drawings, rather than try to own the model itself.
+I work on AI that reads construction drawings at Togal.AI. Those drawings - "sheets" in the trade - are the plan pages for a building, often hundreds of them. Before a bid goes out (the price offer for the job), an estimator counts every door and measures every wall on those pages. That measuring is called takeoff. I think interfaces to world models are the future. More of these models keep showing up. Genie, V-JEPA, World Labs' Marble, the usual language models. Construction should ride that wave and put them to work on drawings, rather than try to own the model itself.
 
 <div class="wm-thesis" data-wm-reveal>
 <span class="wm-thesis__mark">Thesis</span>
@@ -55,7 +55,7 @@ Two days later World Labs shipped Marble - a multimodal world model that builds 
 Introducing Marble by World Labs: a foundation for a spatially intelligent future.
 {{< /wm-x >}}
 
-Genie, V-JEPA, Marble and friends will keep improving outside construction. Autodesk Research already talks about twins that mirror current state and world models that help rehearse what could happen next. How timely for preconstruction. I care less about which lab ships next. Can we connect whatever ships to drawings, bids and estimators?
+Genie, V-JEPA, Marble and friends will keep improving outside construction. Autodesk Research already talks about twins that mirror current state and world models that help rehearse what could happen next. How timely for preconstruction - the phase before anyone builds, when the price still has to be figured out from drawings. I care less about which lab ships next. Can we connect whatever ships to drawings, bids and estimators?
 
 ## Skeptics were not wrong, and still...
 
@@ -87,15 +87,17 @@ LLM performance vs alignment to DINOv2.
 
 ## Construction already tried the hand-built version
 
-Before anything gets built, someone prices it. Estimators at GCs and specialty subs do takeoff from 2D PDF drawing sets under a bid deadline - linear feet of wall, door counts, square feet of flooring, the usual. Construction has had BIM for decades - Building Information Modeling. Every wall knows it is a wall, what it is made of, how long it is. Close to a world model on paper.
+Before anything gets built, someone prices it. Estimators at general contractors (GCs - the firms that run the whole job) and specialty subcontractors (subs - the firms that do one trade, like doors or drywall) sit with those drawing sets under a bid deadline. Linear feet of wall. Door counts. Square feet of flooring. The usual grind across hundreds of pages.
 
-Adoption for takeoff stayed limited. BIM asked people to author the model by hand, usually for design and coordination. At bid time it is often missing, late or too coarse. On most projects the signed drawings and specs are the contract. When a model and the sheets disagree, the sheets win.
+Construction has had BIM for decades - Building Information Modeling. Think of a hand-built 3D model where every part is labeled, like writing a full encyclopedia of the building before you can ask a question. Every wall knows it is a wall, what it is made of, how long it is. Close to a world model on paper. A learned model is closer to someone who has read thousands of drawing sets and can answer from that experience.
 
-This is the same shape as symbolic AI vs connectionist AI, if you squint. Are you familiar with Rich Sutton's bitter lesson? Learning with more compute tends to beat hand-engineered knowledge over time. I can't claim I live in a Revit file all day, but from the product side we see the cost of keeping an explicit schema alive. BIM and digital twins are useful. They are also expensive to maintain. Autodesk Research talks about twins that mirror current state and world models that help rehearse what could happen next. Architecture writers at CTS put it bluntly: BIM records an outcome. A world model would learn how environments change.
+Adoption for takeoff stayed limited. BIM asked people to author the model by hand, usually in tools like Revit (the common software for drawing buildings in 3D), for design and coordination. At bid time the model is often missing, late or too coarse. On most projects the signed drawings and specs are the contract. When a model and the sheets disagree, the sheets win.
+
+This is the same shape as symbolic AI vs connectionist AI, if you squint. I wrote about that split years ago for ad blocking - rules you hand-write versus patterns you learn from examples ([Intelligent content filtering](/posts/icf/)). Are you familiar with Rich Sutton's bitter lesson? Learning with more compute tends to beat hand-engineered knowledge over time. I can't claim I live in a Revit file all day, but from the product side we see the cost of keeping an explicit schema alive. BIM and digital twins are useful. They are also expensive to maintain. Autodesk Research talks about twins that mirror current state and world models that help rehearse what could happen next. Architecture writers at CTS put it bluntly: BIM records an outcome. A world model would learn how environments change.
 
 {{< wm-contrast >}}
 
-On the left, people fill a fixed schema before and during design. The model goes stale or never shows up. On the right, the model is learned from drawings, specs, addenda, photos - whatever already exists. It can show up the day the sheets land. The human job shifts to asking and checking.
+On the left, people fill a fixed schema before and during design. The model goes stale or never shows up. On the right, the model is learned from drawings, specs, addenda (mid-bid document updates), photos - whatever already exists. It can show up the day the sheets land. The human job shifts to asking and checking.
 
 Where a good BIM model already exists, treat it as one more source against the sheets. No need to wait for every project to arrive with a perfect hand-built model.
 
