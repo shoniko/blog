@@ -1,0 +1,14 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $res := .Page.Resources.GetMatch $src -}}
+<figure class="wm-figure">
+{{- if $res -}}
+  <img src="{{ $res.RelPermalink }}" alt="{{ $alt }}" loading="lazy" width="{{ $res.Width }}" height="{{ $res.Height }}">
+{{- else -}}
+  {{- warnf "wm-figure: resource %q not found on page %s" $src .Page.Path -}}
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+{{- end -}}
+{{- with .Inner -}}
+  <figcaption>{{ . | safeHTML }}</figcaption>
+{{- end -}}
+</figure>

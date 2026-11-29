@@ -1,0 +1,30 @@
+{{- /*
+  Hosted original figure with credit line.
+  Params: src, alt, credit, href, license
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $credit := .Get "credit" -}}
+{{- $href := .Get "href" -}}
+{{- $license := .Get "license" -}}
+{{- $res := .Page.Resources.GetMatch $src -}}
+<figure class="wm-figure wm-figure--original">
+  {{- if $res -}}
+    <img src="{{ $res.RelPermalink }}" alt="{{ $alt }}" loading="lazy"{{ if ne $res.MediaType.SubType "svg" }}{{ with $res.Width }} width="{{ . }}"{{ end }}{{ with $res.Height }} height="{{ . }}"{{ end }}{{ end }}>
+  {{- else -}}
+    {{- warnf "wm-original: resource %q not found on page %s" $src .Page.Path -}}
+    <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy">
+  {{- end -}}
+  <figcaption>
+    {{- with .Inner -}}{{ . | safeHTML }}{{- end -}}
+    {{- if or $credit $href $license -}}
+      {{- if .Inner -}}<br>{{- end -}}
+      {{- if and $credit $href -}}
+        Credit: <a href="{{ $href }}" target="_blank" rel="noopener">{{ $credit }}</a>
+      {{- else if $credit -}}
+        Credit: {{ $credit }}
+      {{- end -}}
+      {{- with $license -}} · {{ . }}{{- end -}}
+    {{- end -}}
+  </figcaption>
+</figure>

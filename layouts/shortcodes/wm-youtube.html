@@ -1,0 +1,23 @@
+{{- /*
+  Privacy-enhanced YouTube embed (youtube-nocookie when privacy.youtube.privacyEnhanced).
+  Params: id, caption, title
+*/ -}}
+{{- $id := or (.Get "id") (.Get 0) -}}
+{{- $caption := .Get "caption" -}}
+{{- $title := .Get "title" | default "YouTube video" -}}
+{{- $pc := .Page.Site.Config.Privacy.YouTube -}}
+{{- $host := cond $pc.PrivacyEnhanced "www.youtube-nocookie.com" "www.youtube.com" -}}
+<figure class="wm-embed wm-embed--youtube">
+  <div class="wm-youtube">
+    <iframe
+      src="https://{{ $host }}/embed/{{ $id }}"
+      title="{{ $title }}"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  {{- with $caption -}}
+    <figcaption class="wm-embed__caption">{{ . | safeHTML }}</figcaption>
+  {{- end -}}
+</figure>

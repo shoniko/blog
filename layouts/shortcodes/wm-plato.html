@@ -1,0 +1,29 @@
+{{- with .Page.Resources.GetMatch "illus_platonic.png" -}}
+<noscript>
+  <figure class="wm-figure wm-figure--still">
+    <img src="{{ .RelPermalink }}" alt="Platonic convergence concept" loading="lazy" width="{{ .Width }}" height="{{ .Height }}">
+  </figure>
+</noscript>
+{{- end -}}
+<div class="wm-widget" id="w-plato">
+<span class="wm-label">Conceptual illustration, not data</span>
+<h4>Two models, one picture of reality</h4>
+<svg id="platoSvg" viewBox="0 0 560 330"></svg>
+<div style="margin-top:8px">Model scale: <input type="range" id="platoScale" min="0" max="100" value="10" style="width:60%;vertical-align:middle"> <span id="platoVal"></span></div>
+<div class="wm-cap"><span style="color:#1f5fa8">&#9679;</span> vision model &nbsp; <span style="color:#e07b28">&#9632;</span> language model &nbsp; Grey lines join the same concept in both. The Platonic Representation Hypothesis (Huh et al., 2024) reports that as models grow, vision and language models measure similarity between things in more and more alike ways. Positions here are invented to show the idea.</div>
+</div>
+<script>
+(function(){const svg=document.getElementById('platoSvg'),sl=document.getElementById('platoScale'),val=document.getElementById('platoVal');
+const L=['wall','door','window','floor','stair','roof','column','slab','beam','room','ceiling','duct'];const n=L.length;
+let s=5;function r(){s=(s*9301+49297)%233280;return s/233280-0.5;}
+const T=L.map((_,i)=>{const a=i/n*2*Math.PI;return[280+125*Math.cos(a),165+125*Math.sin(a)];});
+const V=L.map(()=>[280+r()*420,165+r()*260]),W=L.map(()=>[280+r()*420,165+r()*260]);
+function lerp(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
+function render(){const t=Math.pow(sl.value/100,0.8);val.textContent=sl.value<34?'small':sl.value<67?'larger':'very large';let h='';
+for(let i=0;i<n;i++){const v=lerp(V[i],T[i],t),w=lerp(W[i],[T[i][0]+6,T[i][1]+6],t);h+=`<line x1="${v[0]}" y1="${v[1]}" x2="${w[0]}" y2="${w[1]}" stroke="#ccc"/>`;}
+for(let i=0;i<n;i++){const v=lerp(V[i],T[i],t),w=lerp(W[i],[T[i][0]+6,T[i][1]+6],t);
+h+=`<circle cx="${v[0]}" cy="${v[1]}" r="7" fill="#1f5fa8"/><rect x="${w[0]-6}" y="${w[1]-6}" width="12" height="12" fill="#e07b28"/>`;
+if(t>0.75){const lp=lerp([280,165],T[i],1.22);h+=`<text x="${lp[0]}" y="${lp[1]+4}" font-size="12" text-anchor="middle" fill="#444">${L[i]}</text>`;}}
+svg.innerHTML=h;}sl.oninput=render;render();
+let dir=1,auto=setInterval(()=>{let v=+sl.value+dir;if(v>=100||v<=0)dir=-dir;sl.value=v;render();},80);sl.addEventListener('pointerdown',()=>clearInterval(auto));})();
+</script>
