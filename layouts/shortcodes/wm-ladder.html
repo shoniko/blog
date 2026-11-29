@@ -1,39 +1,55 @@
-{{- /* Scroll-reveal ladder of world-model complexity. BIM sits aside as the symbolic rung. */ -}}
-<figure class="wm-widget wm-ladder" id="wmLadder" data-wm-reveal aria-label="A ladder of world models of increasing complexity">
+{{- /* Dual ladders: Pearl causation (left) and world-model complexity (right), BIM aside. */ -}}
+<figure class="wm-widget wm-ladder" id="wmLadder" data-wm-reveal aria-label="Pearl's ladder of causation beside a ladder of world-model complexity">
   <span class="wm-label">Story arc</span>
-  <h4>World models of rising complexity</h4>
-  <p class="wm-ladder__lede">Each rung learns a richer picture of how a world behaves. BIM sits aside as the hand-built, symbolic cousin.</p>
-  <div class="wm-ladder__stage">
-    <ol class="wm-ladder__rail" id="wmLadderRail">
-      <li class="wm-ladder__rung" data-rung="0"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Watching a cup fall</span><span class="wm-ladder__who">animal / child intuition</span></li>
-      <li class="wm-ladder__rung" data-rung="1"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Dream of a game</span><span class="wm-ladder__who">Ha &amp; Schmidhuber, 2018</span></li>
-      <li class="wm-ladder__rung" data-rung="2"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Board from moves alone</span><span class="wm-ladder__who">Othello-GPT</span></li>
-      <li class="wm-ladder__rung" data-rung="3"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Space and time from text</span><span class="wm-ladder__who">Gurnee &amp; Tegmark</span></li>
-      <li class="wm-ladder__rung" data-rung="4"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Interactive 3D worlds</span><span class="wm-ladder__who">Genie · Marble · spatial intelligence</span></li>
-      <li class="wm-ladder__rung" data-rung="5"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Models start to agree</span><span class="wm-ladder__who">Platonic Representation</span></li>
+  <h4>Two ladders</h4>
+  <p class="wm-ladder__lede">Pearl's causation climb on the left. World models of rising complexity on the right. Each complexity rung carries the Pearl step it most clearly reaches. BIM sits aside as the hand-built symbolic cousin.</p>
+  <div class="wm-ladder__dual">
+    <ol class="wm-ladder__pearl" id="wmLadderPearl" aria-label="Pearl's ladder of causation">
+      <li class="wm-ladder__pearl-rung" data-pearl="1"><span class="wm-ladder__pearl-n">1</span><span class="wm-ladder__name">Seeing</span><span class="wm-ladder__who">association</span></li>
+      <li class="wm-ladder__pearl-rung" data-pearl="2"><span class="wm-ladder__pearl-n">2</span><span class="wm-ladder__name">Doing</span><span class="wm-ladder__who">intervention</span></li>
+      <li class="wm-ladder__pearl-rung" data-pearl="3"><span class="wm-ladder__pearl-n">3</span><span class="wm-ladder__name">Imagining</span><span class="wm-ladder__who">counterfactuals</span></li>
     </ol>
-    <aside class="wm-ladder__bim" id="wmLadderBim" aria-label="BIM as a hand-built symbolic model">
-      <span class="wm-ladder__bim-mark">Symbolic</span>
-      <span class="wm-ladder__bim-name">BIM</span>
-      <span class="wm-ladder__bim-who">Hand-authored schema</span>
-      <span class="wm-ladder__bim-note">Built before anyone can ask</span>
-    </aside>
+    <div class="wm-ladder__stage">
+      <ol class="wm-ladder__rail" id="wmLadderRail">
+        <li class="wm-ladder__rung" data-rung="0" data-pearl="1"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Watching a cup fall</span><span class="wm-ladder__who">seeing patterns</span><span class="wm-ladder__tag">Pearl 1</span></li>
+        <li class="wm-ladder__rung" data-rung="1" data-pearl="3"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Dream of a game</span><span class="wm-ladder__who">Ha &amp; Schmidhuber</span><span class="wm-ladder__tag">Pearl 3</span></li>
+        <li class="wm-ladder__rung" data-rung="2" data-pearl="2"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Board from moves</span><span class="wm-ladder__who">Othello-GPT · edits</span><span class="wm-ladder__tag">Pearl 1–2</span></li>
+        <li class="wm-ladder__rung" data-rung="3" data-pearl="1"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Space and time from text</span><span class="wm-ladder__who">Gurnee &amp; Tegmark</span><span class="wm-ladder__tag">Pearl 1</span></li>
+        <li class="wm-ladder__rung" data-rung="4" data-pearl="2"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Interactive 3D worlds</span><span class="wm-ladder__who">Genie · V-JEPA · Marble</span><span class="wm-ladder__tag">Pearl 2</span></li>
+        <li class="wm-ladder__rung" data-rung="5" data-pearl="1"><span class="wm-ladder__dot"></span><span class="wm-ladder__name">Models start to agree</span><span class="wm-ladder__who">Platonic Representation</span><span class="wm-ladder__tag">Pearl 1</span></li>
+      </ol>
+      <aside class="wm-ladder__bim" id="wmLadderBim" aria-label="BIM as a hand-built symbolic model">
+        <span class="wm-ladder__bim-mark">Symbolic · Pearl 3 by rules</span>
+        <span class="wm-ladder__bim-name">BIM</span>
+        <span class="wm-ladder__bim-who">Hand-authored schema</span>
+        <span class="wm-ladder__bim-note">What-if answers from labeled parts</span>
+      </aside>
+    </div>
   </div>
-  <figcaption class="wm-cap">Learned models climb the ladder. BIM is the encyclopedia written by hand - useful, costly, often late for takeoff.</figcaption>
+  <figcaption class="wm-cap">Learned models climb complexity. Pearl's rungs mark how far each step can answer cause and effect. BIM is the encyclopedia written by hand.</figcaption>
 </figure>
 <script>
 (function(){
   function boot(){
     var root=document.getElementById('wmLadder');
     var rail=document.getElementById('wmLadderRail');
+    var pearl=document.getElementById('wmLadderPearl');
     var bim=document.getElementById('wmLadderBim');
     if(!root||!rail) return;
     var rungs=[].slice.call(rail.querySelectorAll('.wm-ladder__rung'));
+    var pearls=pearl?[].slice.call(pearl.querySelectorAll('.wm-ladder__pearl-rung')):[];
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduce){
       rungs.forEach(function(r){ r.classList.add('is-on'); });
+      pearls.forEach(function(r){ r.classList.add('is-on'); });
       if(bim) bim.classList.add('is-on');
       return;
+    }
+    var seen={};
+    function lightPearl(n){
+      pearls.forEach(function(p){
+        if(+p.getAttribute('data-pearl')<=n) p.classList.add('is-on');
+      });
     }
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
@@ -42,6 +58,8 @@
         var i=rungs.indexOf(el);
         if(i<0) return;
         el.classList.add('is-on');
+        var pr=+el.getAttribute('data-pearl')||1;
+        lightPearl(pr);
         if(i>=2&&bim) bim.classList.add('is-on');
         io.unobserve(el);
       });

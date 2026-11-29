@@ -695,7 +695,7 @@ $wm-canvas-text: #1d232a;
   }
 }
 
-// Complexity ladder — one visual for the whole arc
+// Dual ladders — Pearl causation + world-model complexity
 .wm-ladder {
   .wm-ladder__lede {
     margin: 0 0 1.1em;
@@ -705,13 +705,91 @@ $wm-canvas-text: #1d232a;
   }
 }
 
+.wm-ladder__dual {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.34fr) minmax(0, 1fr);
+  gap: 16px 20px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+
+.wm-ladder__pearl {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
+  border: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(224, 123, 40, 0.35), $wm-warm 55%, rgba(94, 176, 224, 0.55));
+    border-radius: 2px;
+  }
+}
+
+.wm-ladder__pearl-rung {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 8px;
+  padding: 10px 0;
+  opacity: 0.3;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+
+  &.is-on {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wm-ladder__pearl-n {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  border-radius: 50%;
+  border: 2px solid $wm-warm;
+  background: $wm-panel;
+  color: $wm-warm;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  z-index: 1;
+}
+
+.wm-ladder__pearl-rung.is-on .wm-ladder__pearl-n {
+  background: $wm-warm;
+  color: #1d232a;
+  border-color: #f0b27a;
+}
+
 .wm-ladder__stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(132px, 0.42fr);
-  gap: 18px 22px;
+  grid-template-columns: minmax(0, 1fr) minmax(124px, 0.4fr);
+  gap: 14px 16px;
   align-items: stretch;
+}
+
+.wm-ladder__tag {
+  grid-column: 2;
+  justify-self: start;
   margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $wm-warm;
+  opacity: 0.9;
 }
 
 .wm-ladder__rail {
@@ -737,7 +815,7 @@ $wm-canvas-text: #1d232a;
   position: relative;
   display: grid;
   grid-template-columns: 24px 1fr;
-  grid-template-rows: auto auto;
+  grid-template-rows: auto auto auto;
   column-gap: 12px;
   padding: 10px 0 10px 0;
   opacity: 0.28;
@@ -751,7 +829,7 @@ $wm-canvas-text: #1d232a;
 }
 
 .wm-ladder__dot {
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 3;
   align-self: center;
   width: 14px;
   height: 14px;
@@ -831,6 +909,42 @@ $wm-canvas-text: #1d232a;
   line-height: 1.35;
 }
 
+@media (max-width: 720px) {
+  .wm-ladder__dual {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wm-ladder__pearl {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 0;
+    padding: 4px 0 8px;
+
+    &::before {
+      left: 18px;
+      right: 18px;
+      top: 18px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+  }
+
+  .wm-ladder__pearl-rung {
+    flex: 1;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 6px 2px;
+  }
+
+  .wm-ladder__pearl-n {
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 640px) {
   .wm-ladder__stage {
     grid-template-columns: 1fr;
@@ -856,6 +970,7 @@ $wm-canvas-text: #1d232a;
   }
 
   .wm-ladder__rung,
+  .wm-ladder__pearl-rung,
   .wm-ladder__bim {
     opacity: 1;
     transform: none;
