@@ -35,7 +35,7 @@ In 2018 David Ha and Jürgen Schmidhuber published "World Models." Their agent l
 Ha and Schmidhuber's agent overview: vision, memory, and controller looping through a learned model of the game.
 {{< /wm-original >}}
 
-Same idea, bigger scale now. DeepMind's Genie 3 (August 2025) makes interactive worlds from a text prompt. Meta's V-JEPA 2 learns from a lot of video and can plan pick-and-place on robot arms in labs it has not seen. Cool demos. Also a reminder that the model layer is moving fast without waiting on construction.
+Same idea, bigger scale now. DeepMind's Genie 3 (August 2025) makes interactive worlds from a text prompt. Meta's V-JEPA 2 learns from a lot of video and can plan pick-and-place on robot arms in labs it has not seen. Cool demos. Also a reminder that the model layer is moving fast without waiting on construction to invent its own.
 
 {{< wm-youtube id="PDKhUknuQDg" title="Genie 3: Creating dynamic worlds that you can navigate in real-time" caption="DeepMind's Genie 3 demo: interactive worlds generated from a prompt." >}}
 
