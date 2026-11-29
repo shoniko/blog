@@ -1,0 +1,69 @@
+{{- with .Page.Resources.GetMatch "illus_platonic.png" -}}
+<noscript>
+  <figure class="wm-figure wm-figure--still">
+    <img src="{{ .RelPermalink }}" alt="Platonic convergence concept: vision and language concepts settling into similar arrangements" loading="lazy" width="{{ .Width }}" height="{{ .Height }}">
+  </figure>
+</noscript>
+{{- end -}}
+<figure class="wm-widget wm-plato" id="w-plato" data-wm-reveal aria-label="Illustration of vision and language models agreeing more as they scale">
+  <span class="wm-label">Conceptual illustration</span>
+  <h4>Two models, one picture</h4>
+  <p class="wm-plato__lede">As scale rises, a vision model and a language model measure similarity in more alike ways. Positions here are invented to show the idea from Huh et al. (2024).</p>
+  <svg id="platoSvg" class="wm-plato__svg" viewBox="0 0 560 330" role="img" aria-label="Vision and language concept points converging as model scale increases"></svg>
+  <label class="wm-plato__ctrl" for="platoScale">Model scale <input type="range" id="platoScale" min="0" max="100" value="12" aria-valuemin="0" aria-valuemax="100"> <span id="platoVal">small</span></label>
+  <figcaption class="wm-cap"><span class="wm-plato__key wm-plato__key--v" aria-hidden="true"></span> vision &nbsp; <span class="wm-plato__key wm-plato__key--l" aria-hidden="true"></span> language &nbsp; Grey lines join the same concept in both.</figcaption>
+</figure>
+<script>
+(function(){
+  function boot(){
+    var svg=document.getElementById('platoSvg');
+    var sl=document.getElementById('platoScale');
+    var val=document.getElementById('platoVal');
+    if(!svg||!sl||!val) return;
+    var L=['wall','door','window','floor','stair','roof','column','slab','beam','room','ceiling','duct'];
+    var n=L.length;
+    var s=5;
+    function r(){ s=(s*9301+49297)%233280; return s/233280-0.5; }
+    var T=L.map(function(_,i){ var a=i/n*2*Math.PI; return [280+125*Math.cos(a),165+125*Math.sin(a)]; });
+    var V=L.map(function(){ return [280+r()*420,165+r()*260]; });
+    var W=L.map(function(){ return [280+r()*420,165+r()*260]; });
+    function lerp(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]; }
+    function render(){
+      var t=Math.pow(sl.value/100,0.8);
+      val.textContent=sl.value<34?'small':sl.value<67?'larger':'very large';
+      var h='';
+      var i,v,w,lp;
+      for(i=0;i<n;i++){
+        v=lerp(V[i],T[i],t); w=lerp(W[i],[T[i][0]+6,T[i][1]+6],t);
+        h+='<line x1="'+v[0]+'" y1="'+v[1]+'" x2="'+w[0]+'" y2="'+w[1]+'" stroke="#c5ced8" stroke-width="1"/>';
+      }
+      for(i=0;i<n;i++){
+        v=lerp(V[i],T[i],t); w=lerp(W[i],[T[i][0]+6,T[i][1]+6],t);
+        h+='<circle cx="'+v[0]+'" cy="'+v[1]+'" r="7" fill="#1f5fa8"/>';
+        h+='<rect x="'+(w[0]-6)+'" y="'+(w[1]-6)+'" width="12" height="12" fill="#e07b28"/>';
+        if(t>0.75){
+          lp=lerp([280,165],T[i],1.22);
+          h+='<text x="'+lp[0]+'" y="'+(lp[1]+4)+'" font-size="12" text-anchor="middle" fill="#1d232a">'+L[i]+'</text>';
+        }
+      }
+      svg.innerHTML=h;
+    }
+    sl.addEventListener('input', render);
+    render();
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ sl.value=100; render(); return; }
+    var dir=1;
+    var auto=setInterval(function(){
+      var v=+sl.value+dir;
+      if(v>=100||v<=0) dir=-dir;
+      sl.value=v;
+      render();
+    },90);
+    function stop(){ clearInterval(auto); }
+    sl.addEventListener('pointerdown', stop);
+    sl.addEventListener('keydown', stop);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>

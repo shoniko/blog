@@ -628,6 +628,73 @@ $wm-canvas-text: #1d232a;
   letter-spacing: 0.04em;
 }
 
+// Platonic convergence widget
+.wm-plato {
+  .wm-plato__lede {
+    margin: 0 0 0.85em;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: $wm-muted;
+  }
+
+  .wm-plato__svg {
+    width: 100%;
+    height: auto;
+    background: $wm-canvas-bg !important;
+    border-radius: 8px;
+    border: 1px solid #e3e8ee;
+  }
+
+  .wm-plato__ctrl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: $wm-muted;
+
+    input[type="range"] {
+      flex: 1 1 180px;
+      max-width: 280px;
+      accent-color: $wm-accent;
+    }
+
+    #platoVal {
+      color: $wm-text;
+      min-width: 4.5em;
+    }
+  }
+}
+
+.wm-plato__key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 2px;
+  vertical-align: -1px;
+  border-radius: 50%;
+  background: $wm-accent-deep;
+
+  &--l {
+    border-radius: 2px;
+    background: $wm-warm;
+  }
+}
+
+.wm-figure--still {
+  margin: 1.5em 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid $wm-panel-border;
+    background: #fff;
+  }
+}
+
 // Complexity ladder — one visual for the whole arc
 .wm-ladder {
   .wm-ladder__lede {
