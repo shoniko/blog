@@ -52,24 +52,16 @@ Introducing Marble by World Labs: a foundation for a spatially intelligent futur
 
 These models bring multimodality and fast progress along for free. They may learn to open a BIM file as a tool, check it against the sheets, and use the parts that help. Cool. BIM's history still says a better model alone will not change how people work. The interface will.
 
-Cognitive science has a useful aside here. Minds already think with tools and places, not only inside the head ([Clark and Chalmers, The Extended Mind](https://www.jstor.org/stable/3328150), 1998). The phone full of sheets, the PDFs and a BIM file when one exists are part of how an estimator thinks about the job. So the interface is part of the model in use.
-
-{{< wm-loop >}}
-
 ## How people work with the model
-
-What still needs inventing is the surface people use with a specialist world model of a building - how it presents a quantity, how someone walks through its reasoning, and how a correction gets back into the record. Asking is only one part of that work.
 
 <div class="wm-thesis" data-wm-reveal>
 <span class="wm-thesis__mark">Thesis</span>
 <p>Construction already has a world model. BIM shows the interface is the hard part.</p>
 </div>
 
-Some of that will look familiar. An estimator asks how much 5/8″ Type X is on level 2 (Type X is fire-rated drywall), gets a quantity with the sheets it came from and a confidence score, then accepts, corrects or rejects. From the same drawings a GC and a door sub need different numbers, and both can be right. Dense PDFs and tiny symbols stay the daily input, so sources and fast review stay mandatory.
+BIM showed the model was never the bottleneck. Feeding it, keeping it current and putting it in front of the estimator is where the work stalled.
 
-Some of it will look new - a 3D view of the job spoken to in plain language, or a model that redraws the building as it thinks. A correction that sticks into the next revision of the sheet set would already change how takeoff feels. Maybe interfaces nobody has named yet, for models that still keep changing under them.
-
-I am curious which of those will feel obvious in a few years - and which ones we have not imagined.
+The new learned models will hit the same wall unless someone figures out how people actually see and work with them. That open question is the exciting part.
 
 ---
 
@@ -81,7 +73,6 @@ I am curious which of those will feel obvious in a few years - and which ones we
 - Paraska, O. (2020). "Intelligent content filtering." https://shoniko.com/posts/icf/
 
 **Research and results**
-- Clark, A. & Chalmers, D. (1998). "The Extended Mind." https://www.jstor.org/stable/3328150
 - Huh, M. et al. (2024). "The Platonic Representation Hypothesis." https://arxiv.org/abs/2405.07987
 - Cheng, V. et al. (25 Nov 2026). "Plato's Key." https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key
 - Google DeepMind (5 Aug 2025). "Genie 3." https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/
