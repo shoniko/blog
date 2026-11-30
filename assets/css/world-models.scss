@@ -415,10 +415,20 @@ $wm-canvas-text: #1d232a;
     .twitter-tweet {
       margin: 0 auto !important;
     }
+
+    // Hide the raw oembed card once widgets.js has painted an iframe
+    // so the page does not show live embed + styled blockquote together.
+    &:has(iframe) > .twitter-tweet {
+      display: none !important;
+    }
   }
 
   .wm-embed__fallback {
     text-align: left;
+  }
+
+  &.is-x-ready .wm-embed__frame > .twitter-tweet {
+    display: none !important;
   }
 }
 
@@ -457,15 +467,16 @@ $wm-canvas-text: #1d232a;
   }
 }
 
-// Dark-theme overrides for oembed twitter-tweet markup (before widgets.js paints)
-.content .twitter-tweet {
-  color: $wm-text !important;
-  border-left: 4px solid $wm-warm !important;
-  background: rgba(0, 0, 0, 0.18);
-  border-radius: 0 10px 10px 0;
-  padding: 1em 1.25em !important;
+// Quiet pre-widgets oembed placeholder (not the fallback card look).
+// Fallback cards use .wm-embed__fallback / .wm-quote--tweet only.
+.content .wm-embed__frame .twitter-tweet:not(.twitter-tweet-rendered) {
+  color: $wm-muted !important;
+  border: none !important;
+  background: transparent;
+  padding: 0.5em 0 !important;
   margin: 0 auto !important;
   max-width: 100% !important;
+  font-size: 0.95rem;
 
   a {
     color: $wm-accent !important;
