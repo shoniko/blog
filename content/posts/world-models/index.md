@@ -26,7 +26,7 @@ Before a building exists, someone has to price it. That early work is preconstru
 
 BIM has been around for decades, usually authored in tools like Revit (the common software for drawing buildings in 3D). When someone has built and kept it current, it is a rich, correct picture of the job. In practice, takeoff still runs mostly from 2D PDF drawings and specs. At bid time a BIM model is often missing, late or too coarse. On most projects the signed sheets are the contract. When a model and the drawings disagree, the drawings win. Mid-bid updates (addenda) keep landing on the PDFs. Feeding the labeled model by hand is slow. Using it mid-bid is often harder than measuring the sheets again. So a correct model can sit next to the estimator and still lose to a PDF workflow that is ugly, familiar and ready.
 
-I wrote about a related split in 2020 for ad blocking - rules people hand-write versus patterns learned from examples ([Intelligent content filtering](/posts/icf/)). BIM is the hand-built schema. Construction has lived with a real world model for years, and most daily estimating still happens on PDFs. The model was never the only missing piece. Getting it filled, kept current and put in front of the estimator is where the work stalls.
+I wrote about a related split in 2020 for ad blocking - rules people hand-write versus patterns learned from examples ([Intelligent content filtering](/posts/icf/)). BIM is the hand-built schema. Construction has lived with a real world model for years, and most daily estimating still happens on PDFs.
 
 ## A second wave of world models
 
@@ -50,7 +50,7 @@ In November 2025 Fei-Fei Li argued that language models remain "wordsmiths in th
 Introducing Marble by World Labs: a foundation for a spatially intelligent future.
 {{< /wm-x >}}
 
-These models bring multimodality and fast progress along for free. They may learn to open a BIM file as a tool, check it against the sheets, and use the parts that help. Cool. BIM's history still says a better model alone will not change how people work. The interface will.
+These models bring multimodality and fast progress along for free. They may learn to open a BIM file as a tool, check it against the sheets, and use the parts that help. Cool.
 
 ## How people work with the model
 
@@ -59,7 +59,7 @@ These models bring multimodality and fast progress along for free. They may lear
 <p>Construction already has a world model. BIM shows the interface is the hard part.</p>
 </div>
 
-BIM showed the model was never the bottleneck. Feeding it, keeping it current and putting it in front of the estimator is where the work stalled.
+BIM showed the model was never the bottleneck. A rich picture of the building still loses when people cannot work with it day to day.
 
 The new learned models will hit the same wall unless someone figures out how people actually see and work with them. That open question is the exciting part.
 
