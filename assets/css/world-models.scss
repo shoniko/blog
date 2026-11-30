@@ -157,7 +157,7 @@ $wm-canvas-text: #1d232a;
     color: $wm-muted;
   }
 
-  // Sources list: break long URLs
+  // Break long inline URLs (arxiv, blog links)
   a {
     word-break: break-word;
   }

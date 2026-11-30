@@ -70,21 +70,3 @@ These models bring multimodality and fast progress along for free. They may lear
 BIM showed the model was never the bottleneck. A rich picture of the building still loses when people cannot use it day to day.
 
 The new learned models will hit the same wall unless someone figures out how people actually see them and put them to work. That open question is the exciting part.
-
----
-
-## Sources
-
-**Quotes and posts**
-- @wesg52, 5 Oct 2023. https://x.com/wesg52/status/1709551516577902782
-- @phillip_isola, 15 May 2024. https://x.com/phillip_isola/status/1790488967827108304
-- @theworldlabs, 12 Nov 2025. https://x.com/theworldlabs/status/1988653082872631738
-- Paraska, O. (2020). "Intelligent content filtering." https://shoniko.com/posts/icf/
-
-**Research and results**
-- Gurnee, W. & Tegmark, M. (2023). "Language Models Represent Space and Time." https://arxiv.org/abs/2310.02207
-- Huh, M. et al. (2024). "The Platonic Representation Hypothesis." https://arxiv.org/abs/2405.07987
-- Cheng, V. et al. (25 Nov 2026). "Plato's Key." https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key
-- Google DeepMind (5 Aug 2025). "Genie 3." https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/
-- Li, F.-F. (10 Nov 2025). "From Words to Worlds." https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence
-- World Labs (12 Nov 2025). "Marble: A Multimodal World Model." https://worldlabs.ai/blog/marble-world-model
