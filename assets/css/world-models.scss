@@ -957,6 +957,71 @@ $wm-canvas-text: #1d232a;
   }
 }
 
+// Loop: estimator / drawings / site / BIM / learned model
+.wm-loop {
+  .wm-loop__lede {
+    margin: 0 0 1em;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: $wm-muted;
+  }
+}
+
+.wm-loop__ring {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.wm-loop__node {
+  flex: 1 1 110px;
+  min-width: 100px;
+  padding: 12px 10px 10px;
+  border-radius: 10px;
+  border: 1px solid $wm-panel-border;
+  background: rgba(0, 0, 0, 0.16);
+  text-align: center;
+  opacity: 0.28;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.3s ease;
+
+  &.is-on {
+    opacity: 1;
+    transform: none;
+    border-color: rgba(94, 176, 224, 0.55);
+  }
+}
+
+.wm-loop__n {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: $wm-accent-deep;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.wm-loop__name {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: $wm-text;
+}
+
+.wm-loop__who {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: $wm-muted;
+  line-height: 1.35;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wm-reveal {
     opacity: 1;
@@ -971,7 +1036,8 @@ $wm-canvas-text: #1d232a;
 
   .wm-ladder__rung,
   .wm-ladder__pearl-rung,
-  .wm-ladder__bim {
+  .wm-ladder__bim,
+  .wm-loop__node {
     opacity: 1;
     transform: none;
     transition: none;
