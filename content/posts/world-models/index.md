@@ -18,7 +18,7 @@ custom_css:
 
 A cup leaves the edge of a table and falls. A ball that rolls behind a screen is still there. People and animals pick that up by watching. AI researchers call that kind of picture a world model - a learned map of how an environment behaves, good enough to answer "what if?".
 
-I work on AI that reads construction drawings at Togal.AI. World models keep getting better, mostly in labs that never open a bid set. My take: construction should ride that wave and spend the hard work on the interfaces that get those models onto drawings, takeoff and bids. Trying to own the model underneath is a worse bet.
+I work on AI that reads construction drawings at Togal.AI. World models keep getting better, mostly in labs far removed from how buildings actually get priced and built. My take: construction should ride that wave and spend the hard work on the interfaces that get those models onto drawings, takeoff and bids. Trying to own the model underneath is a worse bet.
 
 ## Construction already tried this once
 
