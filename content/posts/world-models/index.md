@@ -16,7 +16,7 @@ custom_css:
 
 {{< wm-chrome >}}
 
-A cup leaves the edge of a table and falls. A ball that rolls behind a screen is still there. People and animals pick that up by watching. AI researchers call that kind of picture a world model - a learned map of how an environment behaves, good enough to answer "what if?".
+When a cup slides off the edge of a table, it falls. A ball that rolls behind a screen is still there. People and animals pick that up by watching. AI researchers call that kind of picture a world model - a learned map of how an environment behaves, good enough to answer "what if?".
 
 I work on AI that reads construction drawings at Togal.AI. My thesis is plainer than the current chatter. Construction already has a world model of buildings. It is called BIM - Building Information Modeling. A 3D model where every wall, door and pipe is a labeled object with properties. So world models arriving is not news for construction. What construction proves is that the interface matters more than the model. BIM is the case in point.
 
