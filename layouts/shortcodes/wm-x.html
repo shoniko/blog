@@ -1,8 +1,7 @@
 {{- /*
-  Official X embed via oembed (omit_script so widgets.js loads once),
-  plus a readable fallback shown only when the live embed is missing
-  (oembed failed) or JS is off (noscript). Params: user, id, caption,
-  author (optional), date (optional, tweet UTC date).
+  Official X embed via oembed (same endpoint as Hugo's built-in `x` shortcode),
+  with omit_script so widgets.js loads once, plus a styled readable fallback.
+  Params: user, id, caption, author (optional), date (optional)
 */ -}}
 {{- $user := .Get "user" -}}
 {{- $id := .Get "id" -}}
@@ -21,19 +20,13 @@
     {{- $oembedHTML = (. | transform.Unmarshal).html -}}
   {{- end -}}
 {{- end -}}
-{{- $fallback := "" -}}
-{{- with .Inner -}}
-  {{- $fallback = . | strings.TrimSpace -}}
-{{- end -}}
-<figure class="wm-embed wm-embed--x{{ if $oembedHTML }} wm-embed--x-live{{ end }}" data-wm-x>
+<figure class="wm-embed wm-embed--x">
   {{- if $oembedHTML -}}
-    <div class="wm-embed__frame" data-wm-x-frame>{{ $oembedHTML | safeHTML }}</div>
-  {{- end -}}
-  {{- /* Visible fallback only when oembed failed. noscript covers JS-off when live. */ -}}
-  {{- if not $oembedHTML -}}
+    <div class="wm-embed__frame">{{ $oembedHTML | safeHTML }}</div>
+  {{- else -}}
     <blockquote class="wm-quote wm-quote--tweet wm-embed__fallback">
-      {{- if $fallback -}}
-        <p>{{ $fallback | safeHTML }}</p>
+      {{- with .Inner -}}
+        <p>{{ . | strings.TrimSpace | safeHTML }}</p>
       {{- else -}}
         <p>View post on X</p>
       {{- end -}}
@@ -45,14 +38,14 @@
         {{- end -}}
       </footer>
     </blockquote>
-  {{- else -}}
-    <noscript>
-      <blockquote class="wm-quote wm-quote--tweet wm-embed__fallback">
-        {{- if $fallback -}}<p>{{ $fallback | safeHTML }}</p>{{- end -}}
-        <footer><a href="{{ $url }}" target="_blank" rel="noopener">{{ $author }}{{ with $date }}, {{ . }}{{ end }}</a></footer>
-      </blockquote>
-    </noscript>
   {{- end -}}
+  {{- /* Always keep a noscript / non-JS readable link even when oembed succeeded */ -}}
+  <noscript>
+    <blockquote class="wm-quote wm-quote--tweet">
+      {{- with .Inner -}}<p>{{ . | strings.TrimSpace | safeHTML }}</p>{{- end -}}
+      <footer><a href="{{ $url }}" target="_blank" rel="noopener">{{ $author }}{{ with $date }}, {{ . }}{{ end }}</a></footer>
+    </blockquote>
+  </noscript>
   {{- with $caption -}}
     <figcaption class="wm-embed__caption">{{ . | safeHTML }}</figcaption>
   {{- end -}}
@@ -64,40 +57,17 @@
   (function () {
     if (window.__wmXWidgetsLoading) return;
     window.__wmXWidgetsLoading = true;
-    function markReady(root) {
-      if (!root) return;
-      root.classList.add('is-x-ready');
-    }
-    function watchFrames() {
-      document.querySelectorAll('[data-wm-x-frame]').forEach(function (frame) {
-        var root = frame.closest('[data-wm-x]');
-        if (!root) return;
-        if (frame.querySelector('iframe')) { markReady(root); return; }
-        var mo = new MutationObserver(function () {
-          if (frame.querySelector('iframe')) {
-            markReady(root);
-            mo.disconnect();
-          }
-        });
-        mo.observe(frame, { childList: true, subtree: true });
-      });
-    }
     function load() {
-      if (document.querySelector('script[data-wm-x-widgets]')) {
-        watchFrames();
-        return;
-      }
+      if (document.querySelector('script[data-wm-x-widgets]')) return;
       var s = document.createElement('script');
       s.src = 'https://platform.twitter.com/widgets.js';
       s.async = true;
       s.charset = 'utf-8';
       s.setAttribute('data-wm-x-widgets', '1');
-      s.onload = watchFrames;
       document.body.appendChild(s);
-      watchFrames();
     }
     if ('IntersectionObserver' in window) {
-      var nodes = document.querySelectorAll('.wm-embed--x .twitter-tweet, .wm-embed--x [data-wm-x-frame]');
+      var nodes = document.querySelectorAll('.wm-embed--x .twitter-tweet, .wm-embed--x blockquote');
       if (!nodes.length) { load(); return; }
       var io = new IntersectionObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
