@@ -6,40 +6,44 @@
   <title>Concept prototypes — Oleksandr Paraska</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
-    :root { --bg:#0c0d10; --t:#eee8df; --m:#9a958c; --a:#d4a373; }
+    :root { --bg:#0c0d10; --t:#eee8df; --m:#9a958c; --a:#7dffc4; }
     *{box-sizing:border-box}
-    body{margin:0;font-family:'IBM Plex Mono',monospace;background:radial-gradient(800px 400px at 20% 0%,#1a1c24,var(--bg));color:var(--t);line-height:1.55}
-    main{max-width:880px;margin:0 auto;padding:3rem 1.25rem 4rem}
+    body{margin:0;font-family:'IBM Plex Mono',monospace;background:radial-gradient(900px 500px at 15% 0%,#152018,var(--bg));color:var(--t);line-height:1.55}
+    main{max-width:920px;margin:0 auto;padding:2.75rem 1.25rem 4rem}
     h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2rem,5vw,3rem);margin:0 0 .5rem}
-    .lead{color:var(--m);max-width:52ch;margin:0 0 2rem}
-    .grid{display:grid;gap:1rem}
-    a.card{display:block;padding:1.25rem 1.35rem;border:1px solid #2a2d36;background:#12141a;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+    .lead{color:var(--m);max-width:58ch;margin:0 0 1.75rem}
+    .grid{display:grid;gap:.85rem}
+    a.card{display:block;padding:1.15rem 1.25rem;border:1px solid #2a2d36;background:#12141a;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
     a.card:hover{border-color:var(--a);transform:translateY(-2px)}
-    .k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin:0 0 .4rem}
-    h2{font-family:Fraunces,Georgia,serif;font-size:1.45rem;margin:0 0 .4rem;font-weight:600}
-    p{margin:0;color:var(--m);font-size:.92rem}
+    .k{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--a);margin:0 0 .35rem}
+    h2{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:0 0 .35rem;font-weight:600}
+    p{margin:0;color:var(--m);font-size:.9rem}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+    @media(max-width:720px){.row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <main>
-    <h1>Three concept prototypes</h1>
-    <p class="lead">Ambitious homepage + post treatments for shoniko.com. Static HTML/CSS/JS — no server. Pick a door.</p>
+    <h1>Concept prototypes</h1>
+    <p class="lead">Ambitious homepage + post treatments for shoniko.com. Static HTML/CSS/JS — no server. C3 was the favorite; C4–C9 explore complexity and self-organization.</p>
     <div class="grid">
-      <a class="card" href="./c1/">
-        <p class="k">Concept 1 · Plan sheet</p>
-        <h2>Posts as rooms on a drawing</h2>
-        <p>Blueprint sheet: walls stroke themselves in, rooms are posts, hover shows dimensions, drag/zoom the plan. Construction grammar for a writing index.</p>
-      </a>
-      <a class="card" href="./c2/">
-        <p class="k">Concept 2 · Glyph field</p>
-        <h2>Name assembling from scattered type</h2>
-        <p>Canvas glyphs drift in from a scattered cloud and settle into the title as you scroll. Body copy stays real HTML underneath.</p>
-      </a>
-      <a class="card" href="./c3/">
-        <p class="k">Concept 3 · World-model field</p>
-        <h2>A latent field of the page itself</h2>
-        <p>WebGL shader whose structure is hashed from headings/text; cursor probes isolines; scroll shifts the manifold. Content sits in a glass panel above.</p>
-      </a>
+      <div class="row">
+        <a class="card" href="./c1/"><p class="k">C1 · Plan sheet</p><h2>Posts as rooms</h2><p>Blueprint index with animated walls, pan/zoom, dimension strings.</p></a>
+        <a class="card" href="./c2/"><p class="k">C2 · Glyph field</p><h2>Scattered type settles</h2><p>Canvas glyphs assemble into the name on scroll.</p></a>
+      </div>
+      <a class="card" href="./c3/"><p class="k">C3 · World-model field · favorite</p><h2>Text-derived latent field</h2><p>WebGL isolines hashed from headings/text; cursor probes the manifold.</p></a>
+      <div class="row">
+        <a class="card" href="./c4/"><p class="k">C4 · Reaction–diffusion</p><h2>Gray–Scott on GPU</h2><p>Pattern seeded from text hash; headings act as obstacles.</p></a>
+        <a class="card" href="./c5/"><p class="k">C5 · Physarum</p><h2>Slime-mold networks</h2><p>Agents deposit trails; posts are food; related posts attract thicker links.</p></a>
+      </div>
+      <div class="row">
+        <a class="card" href="./c6/"><p class="k">C6 · Boids</p><h2>Letters that flock</h2><p>Heading glyphs with cohesion/separation/alignment — emergent words.</p></a>
+        <a class="card" href="./c7/"><p class="k">C7 · Growing NCA</p><h2>Self-repairing OP</h2><p>Tiny neural CA grows a monogram from a seed and heals scratches.</p></a>
+      </div>
+      <div class="row">
+        <a class="card" href="./c8/"><p class="k">C8 · Lenia</p><h2>Soft organisms</h2><p>Continuous Life field; cursor feeds or disturbs.</p></a>
+        <a class="card" href="./c9/"><p class="k">C9 · Field + particles</p><h2>Basins of the post</h2><p>C3 field plus particles that follow gradients into section basins.</p></a>
+      </div>
     </div>
   </main>
 </body>
