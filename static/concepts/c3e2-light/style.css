@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --void: #f2f0f6;
+  --text: #14121c;
+  --muted: #4a4658;
+  --signal: #6b4fd4;
+  --warn: #2a8f88;
+  --border: rgba(40,30,60,0.12);
+  --veil: rgba(255,255,255,0.12);
+  --veil-strong: rgba(255,255,255,0.22);
+  --halo: 0 0 22px rgba(255,255,255,0.35);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background: var(--void);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--signal); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+#field {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; display: block; opacity: 0;
+}
+.grain {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.shell { position: relative; z-index: 2; min-height: 100vh; }
+
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.3rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(242,240,246,0.18);
+  backdrop-filter: blur(10px) saturate(1.05);
+}
+.top .mark {
+  font-weight: 700; letter-spacing: -0.03em; color: var(--text);
+  -webkit-text-stroke: 0.2px rgba(255,255,255,0.35);
+}
+.top nav a { color: var(--muted); margin-left: 0.9rem; font-size: 0.8rem; }
+.top nav a:hover { color: var(--text); }
+
+.hero {
+  max-width: 980px; margin: 0 auto;
+  padding: clamp(2.6rem, 9vh, 6rem) 1.3rem 1.25rem;
+}
+.hero-copy {
+  padding: 0.15rem 0.1rem 0.4rem;
+  max-width: 48rem;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--signal); margin: 0 0 0.85rem;
+}
+.eyebrow i {
+  width: 0.42rem; height: 0.42rem; border-radius: 50%;
+  background: var(--signal);
+  outline: 4px solid color-mix(in srgb, var(--signal) 28%, transparent);
+  display: inline-block;
+}
+.hero h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.7rem, 7.8vw, 5.4rem);
+  line-height: 0.95; letter-spacing: -0.02em;
+  margin: 0 0 0.95rem; max-width: 12ch; color: var(--text);
+  -webkit-text-stroke: 0.25px rgba(255,255,255,0.4);
+  paint-order: stroke fill;
+}
+.hero .sub {
+  font-size: 1.08rem; color: var(--muted); max-width: 44ch; margin: 0 0 1.15rem;
+  -webkit-text-stroke: 0.15px rgba(255,255,255,0.25);
+}
+.hud {
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 0.55rem; max-width: 520px; margin-bottom: 1.15rem;
+}
+.hud div {
+  border: 1px solid var(--border);
+  background: var(--veil);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 0.7rem; font-size: 0.68rem; color: var(--muted);
+}
+.hud strong { display: block; color: var(--text); font-size: 0.9rem; margin-top: 0.12rem; font-weight: 600; }
+.social { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; }
+.social a { color: var(--muted); }
+.social a:hover { color: var(--signal); }
+.note {
+  margin-top: 1rem; padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem; color: var(--muted); max-width: 56ch;
+}
+.note strong { color: var(--warn); font-weight: 600; }
+.theme-switch { margin-top: 0.85rem; font-size: 0.72rem; }
+.theme-switch a { color: var(--muted); }
+
+.feed {
+  max-width: 980px; margin: 0 auto;
+  padding: 0.5rem 1.3rem 3.5rem;
+  display: grid; gap: 0.65rem;
+}
+.card {
+  display: grid; grid-template-columns: 1fr auto; gap: 1rem;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(8px) saturate(1.02);
+  color: inherit;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.25s ease;
+}
+.card:hover {
+  background: var(--veil-strong);
+  border-color: color-mix(in srgb, var(--signal) 35%, transparent);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.card h3 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.48rem; font-weight: 400; margin: 0 0 0.28rem; color: var(--text);
+  -webkit-text-stroke: 0.2px rgba(255,255,255,0.35);
+  paint-order: stroke fill;
+}
+.card p { margin: 0; color: var(--muted); font-size: 0.94rem; max-width: 56ch; }
+.card .when { font-size: 0.7rem; color: var(--warn); letter-spacing: 0.05em; white-space: nowrap; }
+
+.article-wrap { max-width: 760px; margin: 0 auto; padding: 2rem 1.3rem 3.5rem; }
+.glass {
+  border: 1px solid transparent;
+  background: transparent;
+  padding: clamp(1.15rem, 2.8vw, 2rem);
+}
+.article-wrap h1 {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  line-height: 1.02; margin: 0 0 0.5rem; font-weight: 400; color: var(--text);
+  -webkit-text-stroke: 0.2px rgba(255,255,255,0.35);
+  paint-order: stroke fill;
+}
+.article-wrap .meta { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.05em; margin-bottom: 0.85rem; }
+.article-wrap .lede {
+  color: var(--muted); font-size: 1.1rem; margin: 0 0 1.3rem;
+  font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+}
+.article-wrap h2 { font-size: 1.18rem; margin: 1.7rem 0 0.6rem; color: var(--signal); font-weight: 600; }
+.article-wrap p { margin: 0 0 1rem; font-size: 1.04rem; color: var(--text); }
+.article-wrap .drop::first-letter {
+  font-family: 'Instrument Serif', Georgia, serif;
+  float: left; font-size: 3.3rem; line-height: 0.85; padding-right: 0.35rem; color: var(--signal);
+}
+.field-note {
+  margin-top: 1.25rem; padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem; color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .hud { grid-template-columns: 1fr; }
+  .card { grid-template-columns: 1fr; }
+  .hero { padding-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
