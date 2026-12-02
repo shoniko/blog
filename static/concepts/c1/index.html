@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oleksandr Paraska — Concept 1: Plan Sheet</title>
+  <meta name="description" content="Homepage as an architectural drawing sheet — posts are rooms on a floor plan.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#planStage">Skip to plan</a>
+  <main class="sheet">
+    <header class="titleblock">
+      <div>
+        <p class="tb-kicker">Sheet A-01 · Site index</p>
+        <h1 class="tb-title">Oleksandr Paraska</h1>
+        <p class="tb-sub">Machine learning, advertising, streaming media, aesthetics — and the interfaces that make models usable.</p>
+      </div>
+      <div>
+        <p class="tb-kicker">Project</p>
+        <p class="tb-meta"><strong>Personal writing</strong><br>CTO, Togal.AI<br>Bonn · remote</p>
+        <p class="tb-meta" style="margin-top:0.85rem"><strong>Scale</strong> 1 : thoughts<br><strong>Drawn</strong> 2026</p>
+      </div>
+      <div class="tb-stamp">
+        <p class="tb-kicker">Rev</p>
+        <p class="tb-meta">Concept C1<br>Blueprint index</p>
+        <div class="stamp-circle">CHECK<br>DWG</div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <span>PLAN · posts as rooms · drag to pan · scroll to zoom</span>
+      <button type="button" id="zoomIn" aria-label="Zoom in">Zoom +</button>
+      <button type="button" id="zoomOut" aria-label="Zoom out">Zoom −</button>
+      <button type="button" id="resetView">Reset</button>
+      <a href="../index.html">All concepts</a>
+    </div>
+
+    <div class="plan-stage" id="planStage" role="application" aria-label="Interactive floor plan of posts. Drag to pan, scroll to zoom. Rooms are links.">
+      <div class="plan-world" id="planWorld">
+        <svg class="plan-svg" viewBox="0 0 1100 720" role="img" aria-labelledby="planTitle">
+          <title id="planTitle">Floor plan where each room is a blog post</title>
+          <!-- outer walls -->
+          <path class="wall" d="M80 80 H1020 V640 H80 Z"/>
+          <path class="wall d2" d="M80 220 H420"/>
+          <path class="wall d2" d="M420 80 V420"/>
+          <path class="wall d3" d="M420 280 H760"/>
+          <path class="wall d3" d="M760 80 V640"/>
+          <path class="wall d4" d="M80 420 H420"/>
+          <path class="wall d4" d="M760 400 H1020"/>
+
+          <!-- hatch corridor -->
+          <g aria-hidden="1">
+            <line class="hatch" x1="430" y1="100" x2="450" y2="120"/>
+            <line class="hatch" x1="450" y1="100" x2="470" y2="120"/>
+            <line class="hatch" x1="470" y1="100" x2="490" y2="120"/>
+            <line class="hatch" x1="490" y1="100" x2="510" y2="120"/>
+            <line class="hatch" x1="510" y1="100" x2="530" y2="120"/>
+            <text class="room-meta" x="500" y="160" text-anchor="middle">CORRIDOR / INDEX</text>
+          </g>
+
+          <!-- Room: World Models -->
+          <g>
+            <a class="room" href="./post-world-models.html" aria-label="World Model Interfaces, November 2026">
+              <rect class="room" x="95" y="95" width="310" height="110" tabindex="0"/>
+            </a>
+            <text class="room-label" x="110" y="145">World Model Interfaces</text>
+            <text class="room-meta" x="110" y="168">Nov 2026 · BIM · AI</text>
+            <path class="dim" d="M95 215 H405"/>
+            <text class="dim-label" x="250" y="232" text-anchor="middle">31′-0″ · featured</text>
+          </g>
+
+          <!-- Room: Enterprise cognition -->
+          <g>
+            <a href="./post-aesthetics.html" aria-label="Enterprise cognition via aesthetics post proxy for prototype">
+              <rect class="room" x="95" y="235" width="310" height="170"/>
+            </a>
+            <text class="room-label" x="110" y="300">Enterprise cognition</text>
+            <text class="room-meta" x="110" y="324">Oct 2025 · organizations</text>
+            <path class="dim" d="M85 235 V405"/>
+            <text class="dim-label" x="78" y="325" text-anchor="end">17′-0″</text>
+          </g>
+
+          <!-- Room: Aesthetics -->
+          <g>
+            <a href="./post-aesthetics.html" aria-label="Can Beauty Tilt a Life, September 2025">
+              <rect class="room" x="95" y="435" width="310" height="190"/>
+            </a>
+            <text class="room-label" x="110" y="515">Can Beauty Tilt a Life</text>
+            <text class="room-meta" x="110" y="540">Sep 2025 · aesthetics</text>
+            <path class="dim" d="M95 635 H405"/>
+            <text class="dim-label" x="250" y="655" text-anchor="middle">31′-0″</text>
+          </g>
+
+          <!-- Room: ML meetup -->
+          <g>
+            <a href="./post-world-models.html">
+              <rect class="room" x="435" y="295" width="310" height="330"/>
+            </a>
+            <text class="room-label" x="455" y="430">ML meetup</text>
+            <text class="room-meta" x="455" y="455">2019 · notes</text>
+            <path class="dim" d="M435 640 H745"/>
+            <text class="dim-label" x="590" y="658" text-anchor="middle">31′-0″</text>
+          </g>
+
+          <!-- Room: Ad blocking / ICF -->
+          <g>
+            <a href="./post-aesthetics.html">
+              <rect class="room" x="775" y="95" width="230" height="290"/>
+            </a>
+            <text class="room-label" x="790" y="200">Intelligent</text>
+            <text class="room-label" x="790" y="224">ad blocking</text>
+            <text class="room-meta" x="790" y="250">2018 · filtering</text>
+            <path class="dim" d="M1015 95 V385"/>
+            <text class="dim-label" x="1090" y="250" text-anchor="middle" transform="rotate(90 1090 250)">29′-0″</text>
+          </g>
+
+          <!-- Room: Optimize -->
+          <g>
+            <a href="./post-aesthetics.html">
+              <rect class="room" x="775" y="415" width="230" height="210"/>
+            </a>
+            <text class="room-label" x="790" y="505">Optimize for</text>
+            <text class="room-label" x="790" y="529">happiness</text>
+            <text class="room-meta" x="790" y="555">2007 · archive</text>
+          </g>
+
+          <!-- north arrow -->
+          <g transform="translate(980 560)" aria-hidden="1">
+            <circle class="north" cx="0" cy="0" r="28"/>
+            <path class="north" d="M0 18 V-16 M-8 -6 L0 -16 L8 -6"/>
+            <text class="room-meta" x="0" y="42" text-anchor="middle">N</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span>Load-bearing walls (structure)</span>
+      <span class="hot">Dimension strings on hover / focus</span>
+      <span>Each room → a post</span>
+    </div>
+
+    <nav class="social" aria-label="Social">
+      <a href="https://x.com/shoniko">X</a>
+      <a href="https://gitlab.com/shoniko">GitHub</a>
+      <a href="https://www.linkedin.com/in/shoniko/">LinkedIn</a>
+      <a href="mailto:shoniko@gmail.com">Email</a>
+    </nav>
+  </main>
+  <script src="./plan.js"></script>
+</body>
+</html>

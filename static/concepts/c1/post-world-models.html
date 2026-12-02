@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Model Interfaces — Concept 1</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="sheet">
+    <header class="titleblock">
+      <div>
+        <p class="tb-kicker">Sheet A-02 · Article</p>
+        <h1 class="tb-title" style="font-size:clamp(1.3rem,2.5vw,1.8rem)">World Model Interfaces</h1>
+        <p class="tb-sub">Construction already has a world model of buildings — BIM. What that history proves is that the interface matters more than the model.</p>
+      </div>
+      <div>
+        <p class="tb-kicker">Schedule</p>
+        <p class="tb-meta"><strong>Date</strong> 2026-11-29<br><strong>Author</strong> Oleksandr Paraska<br><strong>Tags</strong> AI, world models, BIM</p>
+      </div>
+      <div class="tb-stamp">
+        <p class="tb-kicker">Nav</p>
+        <p class="tb-meta"><a href="./index.html">← Plan index</a><br><a href="../index.html">Concepts</a></p>
+        <div class="stamp-circle">ISSUE<br>FOR<br>READ</div>
+      </div>
+    </header>
+    <div class="post-layout">
+      <article class="post-body">
+        <p class="lede">Construction already has a world model of buildings — BIM. What that history proves is that the interface matters more than the model.</p>
+        <div class="drop">
+
+<p>When a cup slides off the edge of a table, it falls. A ball that rolls behind a screen is still there. People and animals pick that up by watching. AI researchers call that kind of picture a world model - a learned map of how an environment behaves, good enough to answer "what if?".</p>
+
+<p>I work on AI that reads construction drawings at Togal.AI. Construction already has a world model of buildings. It is called BIM - Building Information Modeling, a 3D model where every wall, door and pipe is a labeled object with properties. So world models arriving is not news for construction. What construction proves is that the interface matters more than the model. BIM is the case in point.</p>
+
+<h2>BIM already showed this</h2>
+
+<p>Before a building exists, estimators measure from drawing sets - often hundreds of PDF sheets - to price the job. That measuring is takeoff. General contractors (GCs) and specialty subcontractors (subs) both do it before the bid goes out.</p>
+
+<p>BIM has been around for decades, usually in tools like Revit. When it is current, it is a rich, correct picture of the job. At bid time it is often missing, late or too coarse. The signed sheets are the contract. Feeding the labeled model by hand is slow, and using it mid-bid is often harder than measuring the PDFs again.</p>
+
+<p>I wrote about a related split in 2020 - rules people hand-write versus patterns learned from examples (<a href="/posts/icf/">Intelligent content filtering</a>). BIM is the hand-written-rules kind of model. The new wave is the learned kind.</p>
+
+<h2>A second wave of world models</h2>
+
+<p>Now a different kind of model is arriving - pictures learned from data, not authored wall by wall.</p>
+
+<p>Large language models are trained to guess the next word. To do that well on ordinary text, they have to keep track of what the passage is about - who is in the room, where the story is set, what already happened. Finishing a line like "The cup left the edge of the table and..." needs a small picture of objects and gravity, beyond spelling. That picture forms as a side effect of next-word prediction.</p>
+
+<p>Gurnee and Tegmark found maps of space and time inside Llama-2 - cities and years arranged in the network with no physics engine and no labeled globe. Paper: <a href="https://arxiv.org/abs/2310.02207">Language Models Represent Space and Time</a>.</p>
+        </div>
+        <div class="nav-row">
+          <a href="./index.html">← Back to plan</a>
+          <a href="./post-aesthetics.html">Other reading →</a>
+        </div>
+      </article>
+      <aside class="side-panel">
+        <h3>Title block</h3>
+        <ul>
+          <li>Written as a sheet note — structure first, ornament later.</li>
+          <li>Hover rooms on the plan for dimensions; same discipline here: measure before decorate.</li>
+          <li>Togal.AI reads floor plans; this site borrows that grammar.</li>
+        </ul>
+        <h3>Links</h3>
+        <ul>
+          <li><a href="https://x.com/shoniko">X / shoniko</a></li>
+          <li><a href="https://gitlab.com/shoniko">GitLab</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
