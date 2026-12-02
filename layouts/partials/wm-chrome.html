@@ -4,7 +4,7 @@
 (function(){
   function boot(){
     var bar=document.getElementById('wmProgressBar');
-    var article=document.querySelector('article.thin')||document.querySelector('.content');
+    var article=document.querySelector('article.post-single')||document.querySelector('article.thin')||document.querySelector('.post-content')||document.querySelector('.content');
     function onScroll(){
       if(!bar||!article) return;
       var rect=article.getBoundingClientRect();
@@ -17,7 +17,7 @@
     onScroll();
 
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var nodes=document.querySelectorAll('[data-wm-reveal], .content > p, .content > h2, .wm-embed, .wm-widget, .wm-figure');
+    var nodes=document.querySelectorAll('[data-wm-reveal], .content > p, .content > h2, .post-content > p, .post-content > h2, .wm-embed, .wm-widget, .wm-figure');
     if(reduce){
       nodes.forEach(function(n){ n.classList.add('wm-in'); });
       return;

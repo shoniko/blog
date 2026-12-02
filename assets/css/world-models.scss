@@ -1,5 +1,5 @@
 // Post-scoped styles for "World Models" (loaded only via this page's custom_css)
-// Theme is dark-first (hermit-v2); widgets keep a light canvas surface for readability.
+// Works with PaperMod (and prior hermit-v2); widgets keep a light canvas surface for readability.
 
 $content-measure: 72ch;
 $wm-accent: #5eb0e0;
@@ -12,11 +12,13 @@ $wm-muted: #b0b5bd;
 $wm-canvas-bg: #fbfcfe;
 $wm-canvas-text: #1d232a;
 
-.thin {
+.thin,
+.post-single {
   max-width: 840px;
 }
 
-.content {
+.content,
+.post-content {
   max-width: $content-measure;
   margin-inline: auto;
   font-size: 1.125rem;
@@ -458,7 +460,8 @@ $wm-canvas-text: #1d232a;
 }
 
 // Dark-theme overrides for oembed twitter-tweet markup (before widgets.js paints)
-.content .twitter-tweet {
+.content .twitter-tweet,
+.post-content .twitter-tweet {
   color: $wm-text !important;
   border-left: 4px solid $wm-warm !important;
   background: rgba(0, 0, 0, 0.18);
@@ -521,7 +524,8 @@ $wm-canvas-text: #1d232a;
   }
 }
 
-.content > p:first-of-type::first-letter {
+.content > p:first-of-type::first-letter,
+.post-content > p:first-of-type::first-letter {
   float: left;
   font-size: 3.1em;
   line-height: 0.85;

@@ -1,0 +1,11 @@
+{{- /* Load page-scoped CSS listed in front matter custom_css (ported from hermit-V2). */ -}}
+{{- range .Params.custom_css -}}
+	{{- with resources.Get . -}}
+		{{- $css := . -}}
+		{{- if (or (strings.HasSuffix .Name ".scss") (strings.HasSuffix .Name ".sass")) -}}
+			{{- $css = $css | toCSS -}}
+		{{- end -}}
+		{{- $css = $css | minify | fingerprint -}}
+		<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+	{{- end -}}
+{{- end -}}

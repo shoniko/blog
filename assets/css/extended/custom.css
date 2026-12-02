@@ -1,0 +1,10 @@
+/* Site tweaks for PaperMod migration */
+.home-info .entry-content {
+  max-width: 42rem;
+}
+
+.post-content .wm-embed,
+.post-content .wm-widget,
+.post-content .wm-figure {
+  margin: 1.75em 0;
+}
