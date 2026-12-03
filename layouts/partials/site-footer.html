@@ -1,0 +1,9 @@
+<footer class="site-footer" data-veil>
+  <p>
+    &copy; {{ now.Format "2006" }} <a href="{{ "/" | relLangURL }}">{{ .Site.Title }}</a>
+    &#183; {{ .Site.Params.footerCopyright | safeHTML }}
+    {{- with .OutputFormats.Get "RSS" }}
+    &#183; <a href="{{ .Permalink }}" rel="noopener">RSS</a>
+    {{- end }}
+  </p>
+</footer>

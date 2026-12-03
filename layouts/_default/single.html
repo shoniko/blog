@@ -1,0 +1,18 @@
+{{ define "header" }}
+{{ partial "site-header.html" . }}
+{{ end }}
+
+{{ define "main" }}
+<article class="article-wrap">
+  <header data-veil>
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="content" data-veil>
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}
+
+{{ define "footer" }}
+{{ partial "site-footer.html" . }}
+{{ end }}

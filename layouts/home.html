@@ -1,0 +1,46 @@
+{{ define "title" }}{{ .Site.Title }}{{ end }}
+
+{{ define "header" }}{{ end }}
+
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-copy" data-veil>
+    <h1>{{ .Site.Title }}</h1>
+    {{- with .Site.Params.homeSubtitle }}
+    <p class="sub">{{ . }}</p>
+    {{- end }}
+    {{- with .Site.Params.socialLinks }}
+    <div class="social">
+      {{- range . }}
+      <a href="{{ .url | safeURL }}" target="_blank" rel="noopener me">{{ .name | humanize }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+    <nav class="home-nav" aria-label="Primary">
+      {{- range .Site.Menus.main }}
+      <a href="{{ .URL | absLangURL }}">{{ .Name }}</a>
+      {{- end }}
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+    </nav>
+  </div>
+</section>
+
+<section class="feed" aria-label="Recent posts">
+  {{- $posts := where .Site.RegularPages "Section" "posts" -}}
+  {{- range first 8 $posts }}
+  <a class="card" href="{{ .RelPermalink }}" data-veil>
+    <div>
+      <h3>{{ .LinkTitle }}</h3>
+      {{- with .Params.description | default .Summary }}
+      <p>{{ . | plainify | truncate 160 }}</p>
+      {{- end }}
+    </div>
+    <div class="when">{{ .Date.Format (default "2006-01-02" $.Site.Params.dateform.NumDateShort) }}</div>
+  </a>
+  {{- end }}
+</section>
+{{ end }}
+
+{{ define "footer" }}
+{{ partial "site-footer.html" . }}
+{{ end }}

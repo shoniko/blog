@@ -1,0 +1,20 @@
+<script>
+(() => {
+  const btn = document.getElementById('themeToggle');
+  const apply = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+    if (btn) btn.textContent = theme === 'light' ? 'Dark' : 'Light';
+  };
+  const current = document.documentElement.dataset.theme || 'dark';
+  if (btn) {
+    btn.textContent = current === 'light' ? 'Dark' : 'Light';
+    btn.addEventListener('click', () => {
+      apply(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+      // reload field with new palette by soft reload of canvas script state
+      location.reload();
+    });
+  }
+})();
+</script>
+<script src="{{ "js/field.js" | relURL }}" defer></script>

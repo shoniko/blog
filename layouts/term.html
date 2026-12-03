@@ -1,0 +1,30 @@
+{{ define "header" }}
+{{ partial "site-header.html" . }}
+{{ end }}
+
+{{ define "main" }}
+<main class="page-wrap">
+  <div data-veil>
+    <h1>{{ .Title }}</h1>
+  </div>
+  {{- range .Pages.GroupByDate "2006" }}
+  <div class="posts-group" data-veil>
+    <div class="post-year">{{ .Key }}</div>
+    <ul class="posts-list">
+      {{- range .Pages }}
+      <li class="post-item">
+        <a href="{{ .RelPermalink }}">
+          <span class="post-title">{{ .LinkTitle }}</span>
+          <span class="post-day">{{ .Date.Format (default "Jan 2" $.Site.Params.dateform.ShortDate) }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</main>
+{{ end }}
+
+{{ define "footer" }}
+{{ partial "site-footer.html" . }}
+{{ end }}

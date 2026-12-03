@@ -1,0 +1,18 @@
+{{ define "header" }}
+{{ partial "site-header.html" . }}
+{{ end }}
+
+{{ define "main" }}
+<div class="error-404" data-veil>
+  <h1>404</h1>
+  <p>Oops, page not found…</p>
+  <p class="btn-404">
+    <a href="{{ "/" | relLangURL }}">Home</a>
+    <a href="{{ "posts" | absLangURL }}">Posts</a>
+  </p>
+</div>
+{{ end }}
+
+{{ define "footer" }}
+{{ partial "site-footer.html" . }}
+{{ end }}
