@@ -1,0 +1,19 @@
+{{- $src := printf "%s %s" .Site.Title (.Site.Params.homeSubtitle | default "") -}}
+{{- with .Title }}{{ $src = printf "%s %s" $src . }}{{ end -}}
+{{- with .Description }}{{ $src = printf "%s %s" $src . }}{{ end -}}
+{{- $plain := .Plain | default "" -}}
+{{- if gt (len $plain) 1200 }}{{ $plain = substr $plain 0 1200 }}{{ end -}}
+{{- $src = printf "%s %s" $src $plain -}}
+<canvas id="field" data-source="{{ $src | plainify | htmlUnescape }}" aria-hidden="1"></canvas>
+<div class="grain" aria-hidden="1"></div>
+<script>
+(() => {
+  try {
+    const stored = localStorage.getItem('theme');
+    // Dark is the site default; light only when explicitly chosen.
+    document.documentElement.dataset.theme = stored || 'dark';
+  } catch (e) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+})();
+</script>

@@ -1,0 +1,9 @@
+<header class="top" data-veil>
+  <a class="mark" href="{{ "/" | relLangURL }}">{{ .Site.Title }}</a>
+  <nav>
+    {{- range .Site.Menus.main }}
+    <a href="{{ .URL | absLangURL }}">{{ .Name }}</a>
+    {{- end }}
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">Theme</button>
+  </nav>
+</header>

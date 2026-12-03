@@ -1,0 +1,50 @@
+{{- $rootCtx := . -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+<head>
+	{{- partial "google-tag-manager.html" (dict "context" . "name" "head") -}}
+	{{- partial "analytics.html" . -}}
+	{{- partial "site-meta.html" . -}}
+	{{- partial "structure-extra.html" . -}}
+	{{- partial "webschema.html" . -}}
+	<title>{{ block "title" . }}{{ if and (not .IsHome) .Title }}{{ .Title }} — {{ end }}{{ .Site.Title }}{{ end }}</title>
+	{{- range .AlternativeOutputFormats -}}
+	{{- printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Title | safeHTML -}}
+	{{- end -}}
+	{{ $style := resources.Get "scss/style.scss" | resources.ExecuteAsTemplate "css/style.css" . | toCSS | minify | fingerprint -}}
+	<link rel="stylesheet" media="screen" href="{{ $style.Permalink }}" {{ printf "integrity=%q" $style.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous">
+	<link rel="stylesheet" href="{{ "css/field.css" | relURL }}">
+	{{- range .Params.custom_css -}}
+		{{ $c_css := resources.Get . | resources.ExecuteAsTemplate "css/style.css" $rootCtx | toCSS | minify | fingerprint -}}
+	<link rel="stylesheet" media="screen" href="{{ $c_css.Permalink }}" {{ printf "integrity=%q" $c_css.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous">
+	{{- end -}}
+	{{- block "head" . -}}{{- end -}}
+	{{- if templates.Exists "partials/extra-head.html" -}}{{- partial "extra-head.html" . -}}{{- end -}}
+</head>
+<body id="page">
+	{{- partial "google-tag-manager.html" (dict "context" . "name" "body") -}}
+	{{- partial "field-canvas.html" . -}}
+	<div class="shell">
+		{{- block "header" . -}}{{ end -}}
+		{{- block "main" . -}}{{ end -}}
+		{{- block "footer" . -}}{{ end }}
+	</div>
+	{{- $main := resources.Get "js/main.js" -}}
+	{{- if .Site.Params.code_copy_button -}}
+	{{ $codeCopy := resources.Get "js/code-copy.js" -}}
+	{{ $script := slice $main $codeCopy | resources.Concat "js/bundle.js" | minify | fingerprint -}}
+	<script async src="{{ $script.Permalink }}" {{ printf "integrity=%q" $script.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+	{{- else -}}
+	{{ $script := $main | minify | fingerprint -}}
+	<script async src="{{ $script.Permalink }}" {{ printf "integrity=%q" $script.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+	{{- end -}}
+	{{- range .Params.custom_js -}}
+	{{ $c_js := resources.Get . | minify | fingerprint -}}
+	<script defer src="{{ $c_js.Permalink }}" {{ printf "integrity=%q" $c_js.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+	{{- end }}
+	{{- partial "mathjax.html" . -}}
+	{{- partial "mermaid.html" . -}}
+	{{- partial "theme-boot.html" . -}}
+	{{- if templates.Exists "partials/extra-foot.html" -}}{{- partial "extra-foot.html" . -}}{{- end }}
+</body>
+</html>
