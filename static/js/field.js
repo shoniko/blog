@@ -59,6 +59,7 @@
     uniform vec3 u_cool;
     uniform float u_mode;
     uniform float u_light;
+    uniform float u_read;
     uniform sampler2D u_mask;
 
     float n2(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
@@ -127,14 +128,18 @@
       col += hi * exp(-md*md*12.0) * 0.14;
 
       // Text-aware: soft local dim (dark) or lift (light) under readable regions
+      // u_read boosts opacity of the reading veil on small screens / while scrolling
       float mask = texture2D(u_mask, vec2(uv.x, 1.0 - uv.y)).r;
+      float read = clamp(u_read, 0.0, 1.0);
       if (u_light > 0.5) {
-        col = mix(col, mix(col, deep, 0.42), mask * 0.55);
-        col = mix(col, col * 0.94, mask * lines * 0.28);
+        float lift = mix(0.55, 0.88, read);
+        col = mix(col, mix(col, deep, mix(0.42, 0.78, read)), mask * lift);
+        col = mix(col, col * mix(0.94, 0.82, read), mask * lines * mix(0.28, 0.55, read));
       } else {
-        // Soft local dim — keep isolines visible under copy
-        col = mix(col, col * 0.38, mask * 0.58);
-        col = mix(col, col * 0.72, mask * lines * 0.32);
+        float dimAmt = mix(0.58, 0.92, read);
+        float floorC = mix(0.38, 0.12, read);
+        col = mix(col, col * floorC, mask * dimAmt);
+        col = mix(col, col * mix(0.72, 0.35, read), mask * lines * mix(0.32, 0.6, read));
       }
 
       col *= 1.0 - 0.22 * length(uv - 0.5);
@@ -229,6 +234,7 @@
     cool: gl.getUniformLocation(prog, 'u_cool'),
     mode: gl.getUniformLocation(prog, 'u_mode'),
     light: gl.getUniformLocation(prog, 'u_light'),
+    read: gl.getUniformLocation(prog, 'u_read'),
     mask: gl.getUniformLocation(prog, 'u_mask'),
   };
   gl.uniform4f(U.seed, seeds[0], seeds[1], seeds[2], seeds[3]);
@@ -241,11 +247,16 @@
   gl.uniform3f(U.cool, pal.cool[0], pal.cool[1], pal.cool[2]);
   gl.uniform1f(U.mode, pal.mode || 1);
   gl.uniform1f(U.light, light ? 1 : 0);
+  gl.uniform1f(U.read, 0);
   gl.uniform1i(U.mask, 0);
 
   let mx = 0, my = 0, tmx = 0, tmy = 0, maskDirty = !0;
+  let scrolling = !1, scrollTimer = 0, pausedTime = 0, pauseStarted = 0;
+  const isArticle = !!document.querySelector('.article-wrap .content');
+  const isNarrow = () => innerWidth <= 700;
+
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    const dpr = Math.min(devicePixelRatio || 1, isNarrow() ? 1.25 : 1.75);
     const w = Math.floor(innerWidth * dpr);
     const h = Math.floor(innerHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) {
@@ -255,15 +266,38 @@
     }
   }
   addEventListener('pointermove', (e) => {
-    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    if (isNarrow() && scrolling) return;
+    const dpr = Math.min(devicePixelRatio || 1, isNarrow() ? 1.25 : 1.75);
     tmx = e.clientX * dpr;
     tmy = (innerHeight - e.clientY) * dpr;
   }, { passive: !0 });
-  addEventListener('scroll', () => { maskDirty = !0; }, { passive: !0 });
+  addEventListener('scroll', () => {
+    maskDirty = !0;
+    if (isNarrow() && isArticle) {
+      if (!scrolling) {
+        scrolling = !0;
+        pauseStarted = performance.now();
+        document.documentElement.classList.add('is-reading');
+      }
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        scrolling = !1;
+        pausedTime += performance.now() - pauseStarted;
+        document.documentElement.classList.remove('is-reading');
+      }, 180);
+    }
+  }, { passive: !0 });
   addEventListener('resize', () => { maskDirty = !0; }, { passive: !0 });
 
   const WARM = 5.0;
   const start = performance.now() - WARM * 1000;
+  let lastDraw = 0;
+
+  function readBoost() {
+    if (!isNarrow()) return 0.15;
+    if (isArticle) return scrolling ? 1.0 : 0.78;
+    return 0.55;
+  }
 
   function draw(now) {
     resize();
@@ -271,10 +305,12 @@
     mx += (tmx - mx) * 0.08;
     my += (tmy - my) * 0.08;
     const scroll = Math.min(1, scrollY / Math.max(1, document.body.scrollHeight - innerHeight));
+    const tNow = scrolling ? (pauseStarted - start - pausedTime) / 1000 : (now - start - pausedTime) / 1000;
     gl.uniform2f(U.res, canvas.width, canvas.height);
-    gl.uniform1f(U.time, (now - start) / 1000);
+    gl.uniform1f(U.time, tNow);
     gl.uniform2f(U.mouse, mx || canvas.width * 0.55, my || canvas.height * 0.45);
     gl.uniform1f(U.scroll, scroll);
+    gl.uniform1f(U.read, readBoost());
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -284,6 +320,14 @@
   paintMask();
   for (let i = 0; i < 4; i++) draw(performance.now() + i * 16);
   canvas.style.opacity = '1';
-  function frame(now) { draw(now); requestAnimationFrame(frame); }
+  function frame(now) {
+    // On narrow article pages, throttle while idle and freeze frames while scrolling
+    const minGap = (isNarrow() && isArticle) ? (scrolling ? 80 : 48) : 16;
+    if (now - lastDraw >= minGap) {
+      draw(now);
+      lastDraw = now;
+    }
+    requestAnimationFrame(frame);
+  }
   requestAnimationFrame(frame);
 })();
