@@ -472,27 +472,66 @@ $wm-canvas-text: #1d232a;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .content {
-    font-size: 1.05rem;
-    line-height: 1.65;
+    font-size: 17.5px;
+    line-height: 1.68;
+    max-width: none;
+  }
+
+  .content > p:first-of-type::first-letter {
+    font-size: 2.55em;
+    line-height: 0.9;
+    padding: 0.06em 0.1em 0 0;
   }
 
   .wm-widget {
-    padding: 12px 12px;
-    margin: 1.5em -4px;
+    padding: 12px;
+    margin: 1.35em 0;
     border-radius: 10px;
 
     button {
       margin: 4px 4px 4px 0;
-      padding: 6px 10px;
+      padding: 10px 14px;
+      min-height: 44px;
     }
+
+    canvas,
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  .wm-embed,
+  .wm-embed--youtube,
+  .wm-embed--x,
+  .wm-figure--original {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .wm-embed__frame {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .content .twitter-tweet,
+  .content .twitter-tweet-rendered,
+  .content iframe {
+    max-width: 100% !important;
   }
 
   .content th,
   .content td {
-    min-width: 8rem;
+    min-width: 7.5rem;
     padding: 0.55em 0.65em;
+  }
+
+  .wm-thesis {
+    font-size: 1.05em;
+    padding: 0.95em 1em;
   }
 }
 
